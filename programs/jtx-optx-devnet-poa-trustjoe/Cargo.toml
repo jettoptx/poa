@@ -4,7 +4,7 @@ version = "0.1.0"
 description = "JTX OPTX Proof-of-Attention Trust — verified human-compute attestations on Solana"
 edition = "2021"
 license = "Apache-2.0"
-repository = "https://github.com/jettoptx/jettoptx-poa-depin"
+repository = "https://github.com/jettoptx/poa"
 
 [lib]
 crate-type = ["cdylib", "lib"]
