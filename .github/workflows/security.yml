@@ -11,20 +11,35 @@ on:
 
 permissions:
   contents: read
-  security-events: write
-  actions: read
+
+env:
+  # gitleaks CLI release and its published SHA-256 (from gitleaks_<ver>_checksums.txt).
+  GITLEAKS_VERSION: "8.30.1"
+  GITLEAKS_SHA256: "551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb"
 
 jobs:
   gitleaks:
-    name: Secret scan (gitleaks)
+    name: Secret scan (gitleaks CLI, full history)
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      # actions/checkout v4.2.2
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           fetch-depth: 0
-      - uses: gitleaks/gitleaks-action@v2
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Install gitleaks (checksum-verified)
+        run: |
+          set -euo pipefail
+          tarball="gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz"
+          curl -fsSL -o "$tarball" "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/${tarball}"
+          echo "${GITLEAKS_SHA256}  ${tarball}" | sha256sum -c -
+          tar -xzf "$tarball" gitleaks
+          sudo install -m 0755 gitleaks /usr/local/bin/gitleaks
+          gitleaks version
+      - name: Scan all history
+        # --redact keeps secret values out of logs. No report artifact is
+        # uploaded. Known historical hits, if any are ever accepted, go in
+        # .gitleaksignore as fingerprints only.
+        run: gitleaks git --redact --no-banner --exit-code 1 --log-opts="--all" .
 
   dependency-review:
     name: Dependency review
@@ -34,15 +49,18 @@ jobs:
       contents: read
       pull-requests: write
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/dependency-review-action@v4
+      # actions/checkout v4.2.2
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      # actions/dependency-review-action v4.9.0
+      - uses: actions/dependency-review-action@2031cfc080254a8a887f58cffee85186f0e49e48
         with:
           fail-on-severity: high
 
   codeql:
     name: CodeQL
     runs-on: ubuntu-latest
-    if: hashFiles('**/package.json', '**/requirements.txt', '**/pyproject.toml', '**/go.mod') != ''
+    # No job-level hashFiles(): it is not allowed in jobs.<id>.if and makes
+    # the whole workflow file invalid. The repo always has package.json.
     permissions:
       security-events: write
       contents: read
@@ -50,12 +68,13 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        language: [javascript-typescript, python]
+        # Python dropped: there are no Python sources in this repo.
+        language: [javascript-typescript]
     steps:
-      - uses: actions/checkout@v4
-      - uses: github/codeql-action/init@v3
+      # actions/checkout v4.2.2
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      # github/codeql-action v4.39.5
+      - uses: github/codeql-action/init@915412ff23e8b7659517e607487dbeae018f2934
         with:
           languages: ${{ matrix.language }}
-        continue-on-error: true
-      - uses: github/codeql-action/analyze@v3
-        continue-on-error: true
+      - uses: github/codeql-action/analyze@915412ff23e8b7659517e607487dbeae018f2934
