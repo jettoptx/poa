@@ -1,0 +1,135 @@
+(* ==========================================================================
+   poa_handshake.pv  (DRAFT research scaffold, ProVerif 2.x)
+
+   Abstract model of the PoA Trust handshake in
+   programs/jtx-optx-devnet-poa-trustjoe (baseline b78ac5b):
+
+     initiate_handshake -> submit_gaze_attestation -> submit_compute_proof
+       -> finalize_attestation -> mint_optx
+
+   Modelling choices (see formal/README.md):
+   - The Solana runtime is abstracted as "a transaction is accepted only if
+     it carries a valid signature by the account it names" (Ed25519 modelled
+     as an ideal signature).
+   - PDA `init` succeeding at most once per seed set is abstracted as the
+     program creating a FRESH handshake name h on initiate. The per-handshake
+     state machine then runs sequentially, which encodes the `finalized` /
+     `claimed` flags and the Attestation PDA `init` (each can happen once).
+   - Gaze and compute may arrive in either order (attacker picks).
+   - mint_optx is abstracted to "one mint unit per finalized handshake";
+     the real program pools allowance in UserEntropy (not modelled).
+   - Hash contents are opaque and attacker-chosen (gap T1 in
+     docs/THREAT-MODEL-PQ.md): the model does NOT claim the gaze/compute
+     hashes prove anything about a human or a device.
+   ========================================================================== *)
+
+free c: channel.
+
+type skey.
+type pkey.
+type hs.
+
+fun pk(skey): pkey.
+fun sign(bitstring, skey): bitstring.
+reduc forall m: bitstring, k: skey; checksign(sign(m, k), pk(k)) = m.
+
+(* Instruction payloads, each naming the signer. *)
+fun txInit(pkey): bitstring [data].
+fun txGaze(pkey, hs, bitstring): bitstring [data].
+fun txCompute(pkey, hs, bitstring): bitstring [data].
+fun txFinal(pkey, hs): bitstring [data].
+fun txMint(pkey, hs): bitstring [data].
+
+(* Program-side events (what the chain records). *)
+event Initiated(pkey, hs).
+event GazeAttested(pkey, hs, bitstring).
+event ComputeProved(pkey, hs, bitstring).
+event Finalized(pkey, hs).
+event Minted(pkey, hs).
+
+(* The honest wallet's key; the attacker never learns it. *)
+free skH: skey [private].
+
+(* Honest-wallet events (what the key holder intended to sign). *)
+event UserFinal(pkey, hs).
+
+(* --- Queries --------------------------------------------------------------- *)
+
+(* Q0 sanity: finalize is reachable (expected: "not event ... is false"). *)
+query p: pkey, h: hs; event(Finalized(p, h)).
+
+(* Q1 double-finalize: every Finalized is matched by its own, distinct
+   Initiated (injective), i.e. at most one finalize per handshake. *)
+query p: pkey, h: hs; inj-event(Finalized(p, h)) ==> inj-event(Initiated(p, h)).
+
+(* Q2 completeness: finalize only after BOTH halves were submitted for the
+   same signer and handshake. *)
+query p: pkey, h: hs, tg: bitstring, tc: bitstring;
+  event(Finalized(p, h)) ==>
+    (event(GazeAttested(p, h, tg)) && event(ComputeProved(p, h, tc))).
+
+(* Q3 replay / mint: every mint consumes its own finalize (injective). *)
+query p: pkey, h: hs; inj-event(Minted(p, h)) ==> inj-event(Finalized(p, h)).
+
+(* Q4 signer authenticity: a finalize for an honest wallet's key happens only
+   if that wallet signed the finalize for that handshake. *)
+query h: hs; event(Finalized(pk(skH), h)) ==> event(UserFinal(pk(skH), h)).
+
+(* --- Program (one sequential state machine per fresh handshake) ------------ *)
+
+let Program =
+  in(c, (p: pkey, s0: bitstring));
+  let txInit(=p) = checksign(s0, p) in
+  new h: hs;
+  event Initiated(p, h);
+  out(c, h);
+  in(c, order: bool);
+  if order then (
+    in(c, (s1: bitstring));
+    let txGaze(=p, =h, tg: bitstring) = checksign(s1, p) in
+    event GazeAttested(p, h, tg);
+    in(c, (s2: bitstring));
+    let txCompute(=p, =h, tc: bitstring) = checksign(s2, p) in
+    event ComputeProved(p, h, tc);
+    in(c, (s3: bitstring));
+    let txFinal(=p, =h) = checksign(s3, p) in
+    event Finalized(p, h);
+    in(c, (s4: bitstring));
+    let txMint(=p, =h) = checksign(s4, p) in
+    event Minted(p, h)
+  ) else (
+    in(c, (s2: bitstring));
+    let txCompute(=p, =h, tc: bitstring) = checksign(s2, p) in
+    event ComputeProved(p, h, tc);
+    in(c, (s1: bitstring));
+    let txGaze(=p, =h, tg: bitstring) = checksign(s1, p) in
+    event GazeAttested(p, h, tg);
+    in(c, (s3: bitstring));
+    let txFinal(=p, =h) = checksign(s3, p) in
+    event Finalized(p, h);
+    in(c, (s4: bitstring));
+    let txMint(=p, =h) = checksign(s4, p) in
+    event Minted(p, h)
+  ).
+
+(* --- Honest wallet ---------------------------------------------------------- *)
+
+let Wallet(sk: skey) =
+  out(c, sign(txInit(pk(sk)), sk));
+  in(c, h: hs);
+  in(c, (tg: bitstring, tc: bitstring));
+  out(c, sign(txGaze(pk(sk), h, tg), sk));
+  out(c, sign(txCompute(pk(sk), h, tc), sk));
+  event UserFinal(pk(sk), h);
+  out(c, sign(txFinal(pk(sk), h), sk));
+  out(c, sign(txMint(pk(sk), h), sk)).
+
+(* The attacker also holds its own keys (dishonest wallets self-attest, T1). *)
+let DishonestKey =
+  new skA: skey;
+  out(c, skA).
+
+process
+  ( !Program )
+  | ( out(c, pk(skH)); !Wallet(skH) )
+  | ( !DishonestKey )
