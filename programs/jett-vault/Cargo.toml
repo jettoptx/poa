@@ -1,7 +1,7 @@
 [package]
 name = "jett-vault"
 version = "2.0.0"
-description = "ASTRO KNOTS VAULT — AGT Attestation + Knot Invariants + AARON Audit + Fundraising"
+description = "ASTRO KNOTS VAULT — AGT Attestation + AARON Audit + Fundraising"
 edition = "2021"
 license = "Apache-2.0"
 repository = "https://github.com/jettoptx/jettoptx-poa-depin"
