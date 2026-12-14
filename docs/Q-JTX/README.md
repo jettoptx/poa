@@ -16,3 +16,5 @@ These visuals show how OPTX attestations, Helius Privacy Rings (Light Protocol),
 All diagrams are generated from the current research on Helius Rings (built on Light Protocol ZK), Blueshift Winterwallet/Falcon, Quantus NEAR Intents, and Solana PQ Key Registry / QuantumGlow timelines.
 
 This folder is the public reference for the integrations. Private components (Knots 22 detection graph, full tokenomics, seedless recovery) stay outside this lighthouse repo.
+
+JTX circulating supply (Jupiter VRFD): [circulating-supply.md](circulating-supply.md).
