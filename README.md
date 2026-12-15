@@ -55,11 +55,12 @@ Legacy program `91SqPNGRFrTgwSM3S7grZK8A6TCqn5STFGK4mAfqWMbQ` is **deprecated** 
 
 ## Upgrade authority (audit-critical)
 
-Both mainnet programs use **NEW_JOE** (`GtAkS5tY…` / SNS `astro.knots.sol`) as BPF upgrade authority as of **2026-07-27**. Programs remain upgradeable (not immutable). Prior authority was the Squads treasury vault `9Wss…`.
+**Current state (read on-chain 2026-12-14):** PoA Trust (`85sqs…`) upgrade authority is the Squads treasury vault `9Wss…6YD7`. Jett Vault (`JTX5…`) upgrade authority is still **NEW_JOE** (`GtAkS5tY…` / SNS `astro.knots.sol`). Both programs remain upgradeable (not immutable). On **2026-07-27** both programs were moved to NEW_JOE; the later PoA Trust move back to the Squads vault is not described in the history below. Re-read the chain before relying on this.
 
 | Field | Value |
 |-------|--------|
-| **Upgrade authority (live)** | `GtAkS5tYaqi6XQrinuFyqKQkK29SFQsUY9gQ2XpLXLwq` |
+| **Upgrade authority: PoA Trust (live, 2026-12-14)** | Squads vault `9Wss…6YD7` |
+| **Upgrade authority: Jett Vault (live, 2026-12-14)** | `GtAkS5tYaqi6XQrinuFyqKQkK29SFQsUY9gQ2XpLXLwq` |
 | **SNS** | `astro.knots.sol` (NEW_JOE ops) |
 | **Previous authority** | `9WssADzftzptNnMHLzPZYAFApUfE7qLYChicH1Wh6YD7` (Squads vault / treasury) |
 | **Control path** | Squads v4 multisig `97e8mY66…` executed the transfer (tx index **63**) |
@@ -70,7 +71,7 @@ Both mainnet programs use **NEW_JOE** (`GtAkS5tY…` / SNS `astro.knots.sol`) as
 
 ```bash
 solana program show 85sqs4upQiPrvk1NMuyfHVQoW1EGdgk8m2cQb7uMxXTF --url mainnet-beta
-# Authority: GtAkS5tYaqi6XQrinuFyqKQkK29SFQsUY9gQ2XpLXLwq
+# Authority: 9WssADzftzptNnMHLzPZYAFApUfE7qLYChicH1Wh6YD7  (Squads vault; read 2026-12-14)
 
 solana program show JTX5uXTiZ1M3hJkjv5Cp5F8dr3Jc7nhJbQjCFmgEYA7 --url mainnet-beta
 # Authority: GtAkS5tYaqi6XQrinuFyqKQkK29SFQsUY9gQ2XpLXLwq
@@ -231,7 +232,7 @@ const proofHash = proof.hash() // 32-byte opaque hash only on-chain
 
 ### Governance controls (mainnet)
 
-- **BPF upgrade authority = NEW_JOE `GtAkS5tY…` (`astro.knots.sol`)**  
+- **BPF upgrade authority:** Jett Vault = NEW_JOE `GtAkS5tY…` (`astro.knots.sol`); PoA Trust = Squads vault `9Wss…` (read 2026-12-14)  
 - Prior Squads vault authority (`9Wss…`) recorded; retired single-key ops key (`EFvg…`)  
 
 ### Audit trail (internal / pre-engagement)
@@ -255,7 +256,7 @@ For third-party engagements (e.g. Assure DeFi): freeze a **git tag + commit SHA*
 - [ ] $JTX v2 mint authority revoke-or-keep decision (owner; Squads proposal)  
 - [x] Meteora pool seeded / LP locked (see trading runbooks)  
 - [x] Treasury / Squads vault `9Wss…` as operational treasury  
-- [x] **Upgrade authority → NEW_JOE `GtAk…` for both programs** (2026-07-27)  
+- [x] Upgrade authority → NEW_JOE `GtAk…` for both programs (2026-07-27; **superseded:** PoA Trust is now under Squads `9Wss…`, Jett Vault still NEW_JOE as of 2026-12-14)  
 - [x] TypeScript SDK present  
 - [ ] External audit engagement (Assure DeFi or equivalent) — freeze tag  
 - [ ] Verifiable build artifacts published for freeze SHA  

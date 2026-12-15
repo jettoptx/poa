@@ -69,7 +69,7 @@ Recommended for auditor reproducibility:
 
 | Program | Upgrade authority |
 |---------|-------------------|
-| PoA Trust `85sqs…` | `GtAkS5tYaqi6XQrinuFyqKQkK29SFQsUY9gQ2XpLXLwq` (NEW_JOE / SNS `astro.knots.sol`) |
+| PoA Trust `85sqs…` | Squads vault `9WssADzftzptNnMHLzPZYAFApUfE7qLYChicH1Wh6YD7` (read on-chain 2026-12-14; was NEW_JOE after 2026-07-27) |
 | `jett_vault` `JTX5u…` | `GtAkS5tYaqi6XQrinuFyqKQkK29SFQsUY9gQ2XpLXLwq` (NEW_JOE / SNS `astro.knots.sol`) |
 
 **Previous:** `9WssADzftzptNnMHLzPZYAFApUfE7qLYChicH1Wh6YD7` (Squads vault / treasury).  
