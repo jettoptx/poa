@@ -114,10 +114,10 @@ pub const BASIC_MINT_CAP: u32 = 222;
 pub const UNLIMITED_MINT_CAP: u32 = u32::MAX;
 
 /// Minimum $JTX required for Basic subscription (in smallest unit)
-pub const JTX_BASIC_THRESHOLD: u64 = 1_000_000; // 1 JTX
+pub const JTX_BASIC_THRESHOLD: u64 = 1_000_000; // raw units = 0.001 JTX at 9 decimals (not 1 JTX)
 
 /// Minimum $JTX required for Unlimited subscription (in smallest unit)
-pub const JTX_UNLIMITED_THRESHOLD: u64 = 100_000_000; // 100 JTX
+pub const JTX_UNLIMITED_THRESHOLD: u64 = 100_000_000; // raw units = 0.1 JTX at 9 decimals (not 100 JTX)
 
 /// AARON audit cooldown in seconds (prevent spam)
 pub const AARON_AUDIT_COOLDOWN: i64 = 60;

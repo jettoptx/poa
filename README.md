@@ -127,7 +127,7 @@ Community vault + AGT surface:
 | $OPTX (devnet reward mint) | `DSyauRAZwUd2BrTk3P8k2yUxxvcx5X4BBg3Gh3VbeRG3` | Devnet | Gaze/attestation rewards in test environments |
 | $CSTB | — | — | **Not product.** Ignore for audits and client integrations. |
 
-**$JTX mint authority:** revoked (fixed supply).  
+**$JTX v2 mint authority:** active, held by the Squads vault `9Wss…6YD7` (read on-chain 2026-12-13); see [docs/TOKENOMICS.md](docs/TOKENOMICS.md). Not a fixed supply while the authority is retained. (v1 authority is revoked.)  
 **Meteora DLMM (liquidity):** `54ecLhTa8HZg1bhcDNWiddd8p7UN7jq4HLWeLr1sRHMz`  
 **Buy:** [space.jettoptics.si/buy](https://space.jettoptics.si/buy)
 
@@ -251,7 +251,8 @@ For third-party engagements (e.g. Assure DeFi): freeze a **git tag + commit SHA*
 
 - [x] PoA Trust deployed (`85sqs…xXTF`)  
 - [x] Jett Vault deployed (`JTX5…EYA7`)  
-- [x] $JTX v2 live; mint authority revoked  
+- [x] $JTX v2 live (mint authority still held by Squads vault `9Wss…6YD7`; not revoked)
+- [ ] $JTX v2 mint authority revoke-or-keep decision (owner; Squads proposal)  
 - [x] Meteora pool seeded / LP locked (see trading runbooks)  
 - [x] Treasury / Squads vault `9Wss…` as operational treasury  
 - [x] **Upgrade authority → NEW_JOE `GtAk…` for both programs** (2026-07-27)  
