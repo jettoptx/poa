@@ -52,7 +52,6 @@ jobs:
   codeql:
     name: CodeQL
     runs-on: ubuntu-latest
-    if: hashFiles('**/package.json', '**/requirements.txt', '**/pyproject.toml', '**/go.mod') != ''
     permissions:
       security-events: write
       contents: read
@@ -63,9 +62,12 @@ jobs:
         language: [javascript-typescript, python]
     steps:
       - uses: actions/checkout@v4
+      # hashFiles is rejected in a job-level if and fails the whole workflow at parse time.
       - uses: github/codeql-action/init@v3
+        if: hashFiles('**/package.json', '**/requirements.txt', '**/pyproject.toml', '**/go.mod') != ''
         with:
           languages: ${{ matrix.language }}
         continue-on-error: true
       - uses: github/codeql-action/analyze@v3
+        if: hashFiles('**/package.json', '**/requirements.txt', '**/pyproject.toml', '**/go.mod') != ''
         continue-on-error: true
