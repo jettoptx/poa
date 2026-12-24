@@ -14,9 +14,9 @@ Verify one Jett Optics PoA attestation receipt and return pass or fail, the chec
 
 ## Suggested price
 
-**0.25 to 1.00 USDC** per hire, paid on Solana through AgenC.
+**1.00 USDC** per hire, paid on Solana through AgenC.
 
-This range is a placeholder. Josh decides the live price before any listing.
+This is a placeholder and is not live. The value lives in [`config/receipt-service.json`](config/receipt-service.json) (`placeholderPriceUsdc`) and can be overridden with the `POA_RECEIPT_PRICE_USDC` environment variable. It is not hard-coded in the verifier. Josh decides the live price before any listing.
 
 AgenC handles checkout, escrow, and settlement. This repository does not collect USDC, does not name a pay-to wallet, and does not sign marketplace transactions.
 
