@@ -1,321 +1,106 @@
 # poa
 
-**Canonical Solana programs for Jett Optics Proof-of-Attention (PoA) and the community vault.** The runtime model is Grok.
+Solana programs, SDK, and tooling for Jett Optics **Proof-of-Attention (PoA)**, plus the community vault. This repo is part of the support work for AgenC Market's effort to bring traffic to the **$JTX** token: it holds the on-chain attestation logic, a receipt-verification utility drafted as a future AgenC service, post-quantum (PQ) review research, and the archived JTX flywheel program.
 
-On-chain source of record for:
-
-1. **PoA Trust** — gaze attestation handshakes, compute proofs, OPTX entropy accounting
-2. **Jett Vault** — community vault, AGT attestations, stake positions, AARON audit stamps
-
-Stack: **Anchor 0.30.1** · **Solana mainnet-beta** (+ devnet test IDs) · **Apache-2.0**
+Anchor 0.30.1 · Solana mainnet-beta and devnet · Apache-2.0
 
 | | |
 |--|--|
-| Site | [jettoptics.si](https://jettoptics.si) |
-| Docs | [docs.jettoptics.si](https://docs.jettoptics.si/docs) · [jettoptx/docs](https://github.com/jettoptx/docs) |
-| Product | [dojo.jettoptics.si](https://dojo.jettoptics.si) |
-| Buy $JTX | [space.jettoptics.si/buy](https://space.jettoptics.si/buy) |
+| Site | https://jettoptics.si |
+| Docs | https://docs.jettoptics.si/docs |
+| Product | https://dojo.jettoptics.si |
 | Token notes | [docs/TOKENOMICS.md](docs/TOKENOMICS.md) |
 
----
+## What's in the repo
 
-## $JTX and $OPTX
+| Area | Path | Status |
+|--|--|--|
+| **PoA Trust** program: handshake, gaze attestation, compute proof, finalize, OPTX mint accounting, revoke, pause | `programs/jtx-optx-devnet-poa-trustjoe` | Deployed on mainnet |
+| **Jett Vault** program: contributions, AGT attestations, AARON audit stamp, stake paths, donor NFT | `programs/jett-vault` | Deployed on mainnet |
+| **TypeScript SDK**: AGT helpers, PoA Trust client, vault client, tokenomics constants | `sdk/` | Library code |
+| **Receipt verification utility**: one receipt in, pass/fail plus a deterministic result hash out | `sdk/verify-receipt.ts`, `scripts/verify-receipt*.ts`, [SERVICE.md](SERVICE.md) | **Draft.** Future AgenC service; not listed, takes no payment |
+| **JTX flywheel** program: JTX/JTO pool with a fee indexed to staked weight | `programs/jtx-flywheel`, [docs/jtx-flywheel.md](docs/jtx-flywheel.md) | **Not deployed.** Archive import; run its test suite before any deploy |
+| **PQ review research**: threat model, signed-claim spec, ProVerif models, size notes, `pq-claim` stub | `docs/THREAT-MODEL-PQ.md`, `docs/SIGNED-CLAIM-SPEC.md`, `formal/`, `bench/` | **Draft research.** Not a claim that poa is post-quantum secure |
+| **Security CI**: gitleaks secret scan, dependency review, CodeQL | `.github/workflows/` | Active on push and PR |
 
-**$JTX v2** is the utility token. **$OPTX** is the public attention token.
+### Program IDs
 
-Mojo, DOJO, and Space Cowboy are not mint tiers. They do not set an $OPTX allowance, and they are not an emission schedule.
+| Program | Mainnet | Devnet (`--features devnet`) |
+|--|--|--|
+| PoA Trust | `85sqs4upQiPrvk1NMuyfHVQoW1EGdgk8m2cQb7uMxXTF` | `79nQsecDspUWxvAMyJvK36EUty4yEoP5ssLvHZuNiugF` |
+| Jett Vault | `JTX5uXTiZ1M3hJkjv5Cp5F8dr3Jc7nhJbQjCFmgEYA7` | `ExjFkkX3Zogyb5uBeaff8FdKZbjjVHcCHgcaQiP3qQDS` |
+| JTX flywheel (not deployed) | localnet id `Ewz1XZQWGJWUXZtBdXz5DR8sYHZkzKD8LGNGNc5uMWyJ` | `7VwcGhwGygXjNyZVPpuL1mXmSTs9jZXnKDCxy2eMhA9C` |
 
-PoA Trust still records entropy and an on-chain mint allowance. That allowance is program accounting. It is not a hold-tier table.
+$JTX v2 mint: `JTXGnx83s2QZ2MwYkRD1cBKrqQKSdG5oe8vSYW5Zjoe`. Upgrade authorities and token facts are recorded in [docs/AUDIT.md](docs/AUDIT.md) and [docs/TOKENOMICS.md](docs/TOKENOMICS.md); re-read the chain before relying on them. Mainnet upgrades go through Squads.
 
-Notes: [docs/TOKENOMICS.md](docs/TOKENOMICS.md)
-
----
-
-## Programs (live)
-
-### Mainnet
-
-| Role | On-disk crate / module* | Program ID | Explorer |
-|------|-------------------------|------------|----------|
-| **PoA Trust** | `programs/jtx-optx-devnet-poa-trustjoe` → `jtx_optx_devnet_poa_trustjoe` | `85sqs4upQiPrvk1NMuyfHVQoW1EGdgk8m2cQb7uMxXTF` | [view](https://explorer.solana.com/address/85sqs4upQiPrvk1NMuyfHVQoW1EGdgk8m2cQb7uMxXTF) |
-| **Jett Vault** | `programs/jett-vault` → `jett_vault` | `JTX5uXTiZ1M3hJkjv5Cp5F8dr3Jc7nhJbQjCFmgEYA7` | [view](https://explorer.solana.com/address/JTX5uXTiZ1M3hJkjv5Cp5F8dr3Jc7nhJbQjCFmgEYA7) |
-
-\*Renamed from historical `jtx_cstb_trust`. **Product scope is PoA / OPTX trust — not CompuStable / $CSTB.** See [Out of product scope](#out-of-product-scope).
-
-### Devnet (`--features devnet`)
-
-| Role | Program ID |
-|------|------------|
-| PoA Trust | `79nQsecDspUWxvAMyJvK36EUty4yEoP5ssLvHZuNiugF` |
-| Jett Vault | `ExjFkkX3Zogyb5uBeaff8FdKZbjjVHcCHgcaQiP3qQDS` |
-
-Legacy program `91SqPNGRFrTgwSM3S7grZK8A6TCqn5STFGK4mAfqWMbQ` is **deprecated** (superseded by mainnet PoA Trust).
-
----
-
-## Upgrade authority (audit-critical)
-
-**Current state (read on-chain 2026-12-14):** PoA Trust (`85sqs…`) upgrade authority is the Squads treasury vault `9Wss…6YD7`. Jett Vault (`JTX5…`) upgrade authority is still **NEW_JOE** (`GtAkS5tY…` / SNS `astro.knots.sol`). Both programs remain upgradeable (not immutable). On **2026-07-27** both programs were moved to NEW_JOE; the later PoA Trust move back to the Squads vault is not described in the history below. Re-read the chain before relying on this.
-
-| Field | Value |
-|-------|--------|
-| **Upgrade authority: PoA Trust (live, 2026-12-14)** | Squads vault `9Wss…6YD7` |
-| **Upgrade authority: Jett Vault (live, 2026-12-14)** | `GtAkS5tYaqi6XQrinuFyqKQkK29SFQsUY9gQ2XpLXLwq` |
-| **SNS** | `astro.knots.sol` (NEW_JOE ops) |
-| **Previous authority** | `9WssADzftzptNnMHLzPZYAFApUfE7qLYChicH1Wh6YD7` (Squads vault / treasury) |
-| **Control path** | Squads v4 multisig `97e8mY66…` executed the transfer (tx index **63**) |
-| **Immutable?** | No — upgradeable; authority is a governed ops key |
-| **Assure handover** | [`docs/HANDOVER-ASSURE-2026-07-27.md`](docs/HANDOVER-ASSURE-2026-07-27.md) |
-
-**Verify anytime:**
+## Quickstart
 
 ```bash
-solana program show 85sqs4upQiPrvk1NMuyfHVQoW1EGdgk8m2cQb7uMxXTF --url mainnet-beta
-# Authority: 9WssADzftzptNnMHLzPZYAFApUfE7qLYChicH1Wh6YD7  (Squads vault; read 2026-12-14)
+# Prerequisites: Rust, Solana CLI, Anchor 0.30.1, Node.js >= 22.20
+yarn install        # or: npm install
 
-solana program show JTX5uXTiZ1M3hJkjv5Cp5F8dr3Jc7nhJbQjCFmgEYA7 --url mainnet-beta
-# Authority: GtAkS5tYaqi6XQrinuFyqKQkK29SFQsUY9gQ2XpLXLwq
+# Build and test the Rust workspace
+cargo build
+cargo test
+
+# Receipt verification tests
+npm run test:verify-receipt
 ```
 
----
+Build for devnet program IDs with `anchor build -p jett-vault -- --features devnet`.
 
-## Out of product scope
-
-Be explicit with auditors and integrators:
-
-| Topic | Status |
-|-------|--------|
-| **CompuStable / $CSTB** | **Not a product dependency.** Account field `cstb_mint` is a **legacy layout slot** written at `initialize`; it does not gate minting or prove an external PoW token. |
-| **`submit_compute_proof`** | Stores a **caller-supplied opaque hash** + difficulty floor. It does **not** verify an external CompuStable network. |
-| **Off-chain services** | Edge verification, web and mobile clients, and marketing sites sit outside these programs unless an engagement scopes them in. |
-| **EVM Tempo wallet** | Settlement convenience only; not part of these Solana programs. |
-
----
-
-## What these programs do
-
-### PoA Trust (`jtx_optx_devnet_poa_trustjoe` module)
-
-Gaze-centric attestation pipeline on Solana:
-
-1. `initiate_handshake` — open time-bounded handshake  
-2. `submit_gaze_attestation` — AGT tensor vectors + gaze proof hash (opaque; raw biometrics stay client-side)  
-3. `submit_compute_proof` — opaque compute hash + difficulty  
-4. `finalize_attestation` — permanent record + entropy / OPTX allowance accounting  
-5. `mint_optx` — mint against accumulated allowance (when mint/config is live for that environment)
-
-Also: config updates, pause, revoke, handshake close, attestation verify.
-
-### Jett Vault (`jett_vault`)
-
-Community vault + AGT surface:
-
-- SOL / agent USDC contributions  
-- AGT attestation create / weight update  
-- Optional CPI link into PoA Trust  
-- AARON operator audit hash (immutable once set)  
-- Stake / subscription surfaces (prefer stake paths; some legacy ix may be fail-closed)  
-- Refunds, pause (multisig-gated), donor NFT mint (mpl-core)
-
----
-
-## Tokens (context)
-
-| Token | Mint | Network | Notes |
-|-------|------|---------|--------|
-| **$JTX v2** (canonical) | `JTXGnx83s2QZ2MwYkRD1cBKrqQKSdG5oe8vSYW5Zjoe` | Mainnet | Token-2022, 9 decimals — **use this** |
-| $JTX v1 (legacy) | `9XpJiKEYzq5yDo5pJzRfjSRMPL2yPfDQXgiN7uYtBhUj` | Mainnet | Mint authority **revoked** |
-| $OPTX (devnet reward mint) | `DSyauRAZwUd2BrTk3P8k2yUxxvcx5X4BBg3Gh3VbeRG3` | Devnet | Gaze/attestation rewards in test environments |
-| $CSTB | — | — | **Not product.** Ignore for audits and client integrations. |
-
-**$JTX v2 mint authority:** active, held by the Squads vault `9Wss…6YD7` (read on-chain 2026-12-13); see [docs/TOKENOMICS.md](docs/TOKENOMICS.md). Not a fixed supply while the authority is retained. (v1 authority is revoked.)  
-**Meteora DLMM (liquidity):** `54ecLhTa8HZg1bhcDNWiddd8p7UN7jq4HLWeLr1sRHMz`  
-**Buy:** [space.jettoptics.si/buy](https://space.jettoptics.si/buy)
-
----
-
-## System context (off-chain)
-
-```text
-Dojo / web  →  JETT Auth (AGT client)  →  edge verification
-                                              │
-                    opaque proofs  ───────────┤
-                                              ▼
-                                    Solana mainnet
-                              PoA Trust  +  Jett Vault
-```
-
-| Name | Role |
-|------|------|
-| **JETT Auth** | Client-side gaze / biometric proof hashing |
-| **AARON** | Edge router: verification, payments, DePIN APIs |
-| **AGT** | COG / EMO / ENV tensor representation of attention |
-| **JOE** | Operator agent (Hermes / Grok) — not an on-chain program |
-| **OPTX** | Token + protocol network branding |
-
-Biometric **raw data never goes on-chain** — only 32-byte opaque hashes and fixed-point tensor fields.
-
----
-
-## Development
-
-### Prerequisites
-
-- Rust 1.75+  
-- Solana CLI 1.18+  
-- Anchor 0.30.1+  
-- Node.js 18+  
-
-### Build
-
-```bash
-yarn install
-
-# Mainnet-shaped IDs (default declare_id!)
-anchor build -p jtx-optx-devnet-poa-trustjoe
-anchor build -p jett-vault
-
-# Devnet IDs
-anchor build -p jett-vault -- --features devnet
-anchor build -p jtx-optx-devnet-poa-trustjoe -- --features devnet   # if feature-gated in crate
-```
-
-### Test
-
-```bash
-anchor test
-```
-
-### Deploy / upgrade
-
-```bash
-# Devnet only without Squads
-solana config set --url devnet
-anchor deploy --provider.cluster devnet
-
-# Mainnet: Squads-only process for upgrades
-# Do not use a personal keypair as upgrade authority.
-```
-
----
-
-## SDK
-
-| Module | Role |
-|--------|------|
-| `sdk/jett-sdk.ts` | AGT / biometric proof / AARON risk helpers |
-| `sdk/trust-client.ts` | Anchor client for PoA Trust program |
-| `sdk/vault-client.ts` | Anchor client for Jett Vault |
-| `sdk/verify-receipt.ts` | One-call PoA attestation receipt verifier |
-
-One receipt verification (pass/fail + result hash):
+### Verify one PoA receipt
 
 ```bash
 npx ts-node scripts/verify-receipt.ts receipt.json --delivery delivery.md
 ```
 
-See [SERVICE.md](SERVICE.md) for the AgenC listing draft. This repo does not take payment.
+- Exit code `0` means pass, `1` means fail. The JSON result goes to stdout.
+- A receipt passes when the on-chain attestation is valid and not revoked. The utility also checks the PDA derivation and that `combinedHash` matches the stored gaze and compute hashes.
+- If the receipt has no `accountData`, the CLI does a read-only RPC lookup using `POA_RPC_URL`.
+- Optional local HTTP server: `npx ts-node scripts/verify-receipt-http.ts`, then `POST /verify`.
+- The result is unsigned; integrity comes from the SHA-256 hashes.
 
-```typescript
-import { BiometricProof, AgtTensor, AaronRisk } from './sdk/jett-sdk'
+The AgenC listing draft is in [SERVICE.md](SERVICE.md). The placeholder price is **1.00 USDC**, stored in [`config/receipt-service.json`](config/receipt-service.json) and overridable with `POA_RECEIPT_PRICE_USDC`. It is a placeholder and **not live**; nothing is listed, and this repo takes no payment and holds no keys.
 
-const tensor = AgtTensor.fromGaze(cogValue, envValue, emoValue)
-const proof = BiometricProof.generate(tensor, entropy)
-const proofHash = proof.hash() // 32-byte opaque hash only on-chain
-```
+## Post-quantum review (draft research)
 
----
+These files record what the programs bind today and sketch a possible future off-chain signed claim. None of it is shipped, and none of it changes on-chain layouts.
 
-## Security posture
+- [docs/THREAT-MODEL-PQ.md](docs/THREAT-MODEL-PQ.md): what `finalize_attestation` and the stored hashes bind.
+- [docs/SIGNED-CLAIM-SPEC.md](docs/SIGNED-CLAIM-SPEC.md): byte layout for a future Ed25519 + ML-DSA-87 dual-signed claim.
+- [formal/](formal/README.md): ProVerif models of the handshake, with a negative control.
+- [docs/PQ-SIZE-BENCHMARK.md](docs/PQ-SIZE-BENCHMARK.md) and `bench/mldsa-sizes.mjs`: ML-DSA signature sizes.
+- [docs/LEGACY-CSTB-SLOT.md](docs/LEGACY-CSTB-SLOT.md): the unused legacy `cstb_mint` field.
+- `programs/jtx-optx-devnet-poa-trustjoe/src/pq_claim.rs`: stub behind the default-off `pq-claim` feature; `verify_claim` returns `Unimplemented`.
 
-### Engineering controls (in program design)
+## CI
 
-- Checked arithmetic / overflow guards  
-- Double-mint and double-finalize guards  
-- Handshake claim / replay flags  
-- Pause switches  
-- Opaque biometric hashes only  
-- AARON audit hash write-once behavior  
-- Vault multisig roster for sensitive vault ops  
-- No private keys in this repository  
+| Workflow | What it runs |
+|--|--|
+| `.github/workflows/security.yml` | gitleaks CLI full-history secret scan (pinned, checksum-verified), dependency review on PRs, CodeQL |
+| `.github/workflows/rust.yml` | `cargo build` and `cargo test` |
+| `.github/workflows/verify-receipt.yml` | Typecheck and tests for the receipt verifier |
+| `.github/workflows/anchor.yml` | Draft SBF build and bankrun review tests from the PQ review branch |
 
-### Governance controls (mainnet)
+Dependency review fails while GitHub's dependency graph is off for this repo; that is a settings issue, not a code failure.
 
-- **BPF upgrade authority:** Jett Vault = NEW_JOE `GtAkS5tY…` (`astro.knots.sol`); PoA Trust = Squads vault `9Wss…` (read 2026-12-14)  
-- Prior Squads vault authority (`9Wss…`) recorded; retired single-key ops key (`EFvg…`)  
+Before merging changes to on-chain programs, use [docs/MAINNET-PREMERGE-CHECKLIST.md](docs/MAINNET-PREMERGE-CHECKLIST.md).
 
-### Audit trail (internal / pre-engagement)
-
-| Version | Date | Notes |
-|---------|------|--------|
-| v2.0.0 | 2026-01-30 | Internal security pass |
-| v2.1.x | 2026-02 → 05 | Pre-mainnet + mainnet deploy review |
-| v2.2.0 | 2026-07-26 | Upgrade authority → Squads treasury (PoA) |
-| v2.3.0 | 2026-07-27 | Upgrade authority → NEW_JOE `GtAk…` (PoA + Vault; Assure freeze) |
-
-For third-party engagements (e.g. Assure DeFi): freeze a **git tag + commit SHA**, publish IDL / verifiable builds, and attach this README + program sources. Audit brief: [`docs/AUDIT.md`](docs/AUDIT.md).
-
----
-
-## Mainnet checklist
-
-- [x] PoA Trust deployed (`85sqs…xXTF`)  
-- [x] Jett Vault deployed (`JTX5…EYA7`)  
-- [x] $JTX v2 live (mint authority still held by Squads vault `9Wss…6YD7`; not revoked)
-- [ ] $JTX v2 mint authority revoke-or-keep decision (owner; Squads proposal)  
-- [x] Meteora pool seeded / LP locked (see trading runbooks)  
-- [x] Treasury / Squads vault `9Wss…` as operational treasury  
-- [x] Upgrade authority → NEW_JOE `GtAk…` for both programs (2026-07-27; **superseded:** PoA Trust is now under Squads `9Wss…`, Jett Vault still NEW_JOE as of 2026-12-14)  
-- [x] TypeScript SDK present  
-- [ ] External audit engagement (Assure DeFi or equivalent) — freeze tag  
-- [ ] Verifiable build artifacts published for freeze SHA  
-- [ ] First mainnet gaze attestation + OPTX path (product)  
-
----
-
-## Repository layout
+## Layout
 
 ```text
-programs/jtx-optx-devnet-poa-trustjoe/   # PoA Trust (legacy crate name)
-programs/jett-vault/       # Community vault + AGT
-crates/shared-constants/   # Shared IDs / constants
-sdk/                       # TypeScript clients
-tests/                     # Anchor / bankrun tests
-scripts/                   # Deploy / init helpers
-docs/                      # Design + handoff notes + TOKENOMICS.md
+programs/    PoA Trust, Jett Vault, JTX flywheel
+crates/      shared-constants
+sdk/         TypeScript clients and receipt verifier
+scripts/     deploy, init, and verification helpers
+tests/       Anchor and bankrun tests
+formal/      ProVerif research models (draft)
+bench/       ML-DSA size measurement (draft)
+config/      placeholder settings for the receipt service draft
+docs/        audit, tokenomics, design, and PQ review notes
 ```
-
----
-
-## Links
-
-| Resource | URL |
-|----------|-----|
-| Jett Optics | https://jettoptics.si |
-| Buy $JTX | https://space.jettoptics.si/buy |
-| Docs repo | https://github.com/jettoptx/docs |
-| Developer docs | https://docs.jettoptics.si/docs |
-| Dojo | https://dojo.jettoptics.si |
-| $JTX v2 Solscan | https://solscan.io/token/JTXGnx83s2QZ2MwYkRD1cBKrqQKSdG5oe8vSYW5Zjoe |
-| Meteora pool | https://app.meteora.ag/dlmm/54ecLhTa8HZg1bhcDNWiddd8p7UN7jq4HLWeLr1sRHMz |
-| PoA program | https://explorer.solana.com/address/85sqs4upQiPrvk1NMuyfHVQoW1EGdgk8m2cQb7uMxXTF |
-| Vault program | https://explorer.solana.com/address/JTX5uXTiZ1M3hJkjv5Cp5F8dr3Jc7nhJbQjCFmgEYA7 |
-| **Tokenomics** | [docs/TOKENOMICS.md](docs/TOKENOMICS.md) |
-
----
 
 ## License
 
-Apache-2.0 — see [LICENSE](LICENSE).
-
-## Contact
-
-**Joshua Martinez** — [joe@jettoptics.ai](mailto:joe@jettoptics.ai)  
-**X:** [@jettoptx](https://x.com/jettoptx)
-
----
-
-2026-11-23
-
--JOE origin ready
-
+Apache-2.0. See [LICENSE](LICENSE).
