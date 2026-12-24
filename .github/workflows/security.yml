@@ -18,13 +18,23 @@ jobs:
   gitleaks:
     name: Secret scan (gitleaks)
     runs-on: ubuntu-latest
+    env:
+      GITLEAKS_VERSION: "8.30.1"
+      # sha256 of gitleaks_8.30.1_linux_x64.tar.gz, from the release's gitleaks_8.30.1_checksums.txt
+      GITLEAKS_SHA256: "551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb"
     steps:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - uses: gitleaks/gitleaks-action@v2
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Install gitleaks (pinned, checksum-verified)
+        run: |
+          set -euo pipefail
+          curl -sSfL -o gitleaks.tar.gz "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz"
+          echo "${GITLEAKS_SHA256}  gitleaks.tar.gz" | sha256sum -c -
+          tar -xzf gitleaks.tar.gz gitleaks
+          ./gitleaks version
+      - name: Scan full history
+        run: ./gitleaks git --redact --exit-code 1 --no-banner .
 
   dependency-review:
     name: Dependency review
@@ -42,7 +52,6 @@ jobs:
   codeql:
     name: CodeQL
     runs-on: ubuntu-latest
-    if: hashFiles('**/package.json', '**/requirements.txt', '**/pyproject.toml', '**/go.mod') != ''
     permissions:
       security-events: write
       contents: read
@@ -53,9 +62,12 @@ jobs:
         language: [javascript-typescript, python]
     steps:
       - uses: actions/checkout@v4
+      # hashFiles is rejected in a job-level if and fails the whole workflow at parse time.
       - uses: github/codeql-action/init@v3
+        if: hashFiles('**/package.json', '**/requirements.txt', '**/pyproject.toml', '**/go.mod') != ''
         with:
           languages: ${{ matrix.language }}
         continue-on-error: true
       - uses: github/codeql-action/analyze@v3
+        if: hashFiles('**/package.json', '**/requirements.txt', '**/pyproject.toml', '**/go.mod') != ''
         continue-on-error: true
