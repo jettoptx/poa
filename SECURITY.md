@@ -8,7 +8,7 @@ Security fixes target the default branch (`main` / `master`) of this repository.
 
 **Do not open a public GitHub issue for security vulnerabilities.**
 
-Email: **joe@jettoptics.si**
+Email: **jtx@mail.grokbot.com**
 
 Please include:
 - Affected repository and commit SHA (if known)
