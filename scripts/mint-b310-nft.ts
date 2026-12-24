@@ -65,31 +65,15 @@ async function fetchPythUpdate(): Promise<string> {
   return body.binary.data[0];
 }
 
-// AARON audit token comes from AARON_AUDIT_TOKEN (see .env.example). Fails clearly
-// when unset. Never log or print the token.
-function aaronAuditToken(): string {
-  const token = process.env.AARON_AUDIT_TOKEN?.trim();
-  if (!token) {
-    throw new Error("Set AARON_AUDIT_TOKEN to the JOE API key for the AARON audit endpoint (see .env.example)");
-  }
-  return token;
-}
-
+// NOTE: /audit/devnet is disabled at the edge by the Aaron Worker's kill switch
+// until Josh re-enables it on the Worker. Every request gets 401 "temporarily
+// disabled", so this step will not work until then. The route takes no token.
 async function refreshAaronAudit(wallet: string): Promise<void> {
   // Base URL from AARON_AUDIT_BASE_URL (see .env.example); defaults to the .si edge.
   const base = (process.env.AARON_AUDIT_BASE_URL ?? "https://mcp.jettoptics.si").replace(/\/+$/, "");
   const res = await fetch(`${base}/audit/devnet`, {
     method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      // Auth scheme: the mcp.jettoptics.si edge Worker reads JOE API keys from
-      // `Authorization: Bearer <key>` (or `X-JOE-Token`), per the aaron worker source
-      // (requestPresentsToken / validateJoeToken) and the augment-bot client config.
-      // Note: /audit/devnet is currently on the edge kill-switch list, which returns
-      // 401 "unauthorized - temporarily disabled" for every caller; the worker source
-      // says a JOE token does not bypass it.
-      Authorization: `Bearer ${aaronAuditToken()}`,
-    },
+    headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ user_wallet: wallet }),
   });
   if (!res.ok) throw new Error(`AARON ${res.status}: ${await res.text()}`);
