@@ -70,10 +70,10 @@ Recommended for auditor reproducibility:
 | Program | Upgrade authority |
 |---------|-------------------|
 | PoA Trust `85sqs…` | Squads vault `9WssADzftzptNnMHLzPZYAFApUfE7qLYChicH1Wh6YD7` (read on-chain 2026-12-14; was NEW_JOE after 2026-07-27) |
-| `jett_vault` `JTX5u…` | `GtAkS5tYaqi6XQrinuFyqKQkK29SFQsUY9gQ2XpLXLwq` (NEW_JOE / SNS `astro.knots.sol`) |
+| `jett_vault` `JTX5u…` | NEW_JOE / SNS `astro.knots.sol` (address recorded in the handover doc) |
 
 **Previous:** `9WssADzftzptNnMHLzPZYAFApUfE7qLYChicH1Wh6YD7` (Squads vault / treasury).  
-**Transfer executed 2026-07-27** via Squads v4 multisig `97e8mY66…` transaction index **63** (2-of-2 approvals: Founder member + NEW_JOE `GtAk…`; personal founder pubkey redacted in the public handover).  
+**Transfer executed 2026-07-27** via Squads v4 multisig `97e8mY66…` transaction index **63** (2-of-2 approvals: Founder member + NEW_JOE; personal founder pubkey redacted in the public handover).  
 Programs remain **upgradeable** (not immutable). Full assure handover: [`docs/HANDOVER-ASSURE-2026-07-27.md`](HANDOVER-ASSURE-2026-07-27.md).
 
 ## Mainnet PoA Trust config
@@ -86,6 +86,6 @@ Programs remain **upgradeable** (not immutable). Full assure handover: [`docs/HA
 
 - [x] Freeze commit SHA + tag (see git tag `audit-assure-2026-07-27` after merge)
 - [ ] Publish IDL + verifiable build artifacts for both programs
-- [x] Document upgrade authority (`GtAkS5tY…` live; prior `9Wss…` recorded)
+- [x] Document upgrade authority (NEW_JOE as of 2026-07-27; prior `9Wss…` recorded)
 - [x] Document mainnet trust config PDA initialization state (uninitialized)
 - [x] Provide this `docs/AUDIT.md` + `README.md` + program sources to the firm
