@@ -54,6 +54,12 @@ jobs:
           fi
           echo "$HOME/agave/solana-release/bin" >> "$GITHUB_PATH"
 
+      - name: Prepare platform-tools cache directory
+        # cargo-build-sbf from Agave v2.1.21 lists ~/.cache/solana to find installed
+        # platform-tools and panics with "No such file or directory" when that
+        # directory does not exist yet (fresh runner, cache miss). Create it first.
+        run: mkdir -p "$HOME/.cache/solana"
+
       - name: Build PoA Trust (SBF, default features)
         run: cargo-build-sbf --tools-version "$SBF_TOOLS_VERSION" --manifest-path programs/jtx-optx-devnet-poa-trustjoe/Cargo.toml --sbf-out-dir "$SBF_OUT_DIR"
 
