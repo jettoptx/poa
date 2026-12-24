@@ -4,7 +4,7 @@ version = "2.0.0"
 description = "ASTRO KNOTS VAULT — AGT Attestation + Knot Invariants + AARON Audit + Fundraising"
 edition = "2021"
 license = "Apache-2.0"
-repository = "https://github.com/jettoptx/jettoptx-poa-depin"
+repository = "https://github.com/jettoptx/poa"
 
 [lib]
 crate-type = ["cdylib", "lib"]
