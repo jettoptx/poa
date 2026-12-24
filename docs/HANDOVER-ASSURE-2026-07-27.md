@@ -19,7 +19,7 @@ This document is the **post-authority-transfer** handover for Assure. On-chain u
 |------|--------|
 | Source freeze tag | Ready — `audit-assure-2026-07-27` |
 | In-scope programs | PoA Trust + Jett Vault (mainnet IDs below) |
-| BPF upgrade authority | **Transferred** → `GtAkS5tYaqi6XQrinuFyqKQkK29SFQsUY9gQ2XpLXLwq` |
+| BPF upgrade authority | **Transferred** → `GtAk…` |
 | Immutable | **No** (upgradeable; authority is explicit pubkey) |
 | Mainnet PoA `protocol-config` PDA | **Uninitialized** (documented intentional state) |
 | IDL / verifiable builds | Still open checklist item (see AUDIT.md) |
@@ -50,7 +50,7 @@ Source roots: `programs/jtx-optx-devnet-poa-trustjoe/`, `programs/jett-vault/`, 
 
 | Field | Value |
 |-------|--------|
-| **Live authority** | `GtAkS5tYaqi6XQrinuFyqKQkK29SFQsUY9gQ2XpLXLwq` |
+| **Live authority** | `GtAk…` |
 | **Label** | NEW_JOE (ops) |
 | **SNS** | `astro.knots.sol` |
 | **Applies to** | Both PoA Trust and Jett Vault |
@@ -60,10 +60,10 @@ Source roots: `programs/jtx-optx-devnet-poa-trustjoe/`, `programs/jett-vault/`, 
 
 ```bash
 solana program show 85sqs4upQiPrvk1NMuyfHVQoW1EGdgk8m2cQb7uMxXTF --url mainnet-beta
-# expect Authority: GtAkS5tYaqi6XQrinuFyqKQkK29SFQsUY9gQ2XpLXLwq
+# expect Authority: GtAk…
 
 solana program show JTX5uXTiZ1M3hJkjv5Cp5F8dr3Jc7nhJbQjCFmgEYA7 --url mainnet-beta
-# expect Authority: GtAkS5tYaqi6XQrinuFyqKQkK29SFQsUY9gQ2XpLXLwq
+# expect Authority: GtAk…
 ```
 
 ---
@@ -72,7 +72,7 @@ solana program show JTX5uXTiZ1M3hJkjv5Cp5F8dr3Jc7nhJbQjCFmgEYA7 --url mainnet-be
 
 | When | Action | From → To | Evidence |
 |------|--------|-----------|----------|
-| 2026-07-26 | PoA Trust upgrade authority transfer | `EFvgELE1Hb4PC5tbPTAe8v1uEDGee8nwYBMCU42bZRGk` → `9WssADzftzptNnMHLzPZYAFApUfE7qLYChicH1Wh6YD7` | Tx [`4PDYvJX1…`](https://explorer.solana.com/tx/4PDYvJX1q1sFzc9SggFj6AR9UXsPyUkBxDwmZoJWi93udcWDE3viD9HGqUECQ97KSS9x58T636tuKTGVBrQWoks1) |
+| 2026-07-26 | PoA Trust upgrade authority transfer | `EFvg…` → `9WssADzftzptNnMHLzPZYAFApUfE7qLYChicH1Wh6YD7` | Tx [`4PDYvJX1…`](https://explorer.solana.com/tx/4PDYvJX1q1sFzc9SggFj6AR9UXsPyUkBxDwmZoJWi93udcWDE3viD9HGqUECQ97KSS9x58T636tuKTGVBrQWoks1) |
 | 2026-07-27 | PoA + Vault batch upgrade authority transfer | `9Wss…` → `GtAk…` | Squads v4 **tx index 63** (below) |
 
 `EFvg…` is a **retired** ops key (post SHIELD 2026-07-15). Do not treat it as live upgrade authority.
@@ -92,7 +92,7 @@ Transfer was **not** a raw single-key CLI call against a hot `9Wss` keyfile.
 | Transaction index | **63** |
 | Proposal PDA | `JDipjwk7zMsVeanzXBNrbJNJxDYQCfir5ZLugtbafYyk` |
 | Proposal status | **Executed** |
-| Approvers | Squads members at threshold 2. Personal member keys are not listed. `GtAkS5tYaqi6XQrinuFyqKQkK29SFQsUY9gQ2XpLXLwq` (NEW_JOE) |
+| Approvers | Squads members at threshold 2. Personal member keys are not listed. `GtAk…` (NEW_JOE) |
 | Inner instructions | Two BPF Loader `SetAuthority` → `Some(GtAk…)` |
 
 ### Signatures
@@ -107,8 +107,8 @@ Transfer was **not** a raw single-key CLI call against a hot `9Wss` keyfile.
 Execute logs (slot `435610327`) include:
 
 ```
-New authority Some(GtAkS5tYaqi6XQrinuFyqKQkK29SFQsUY9gQ2XpLXLwq)
-New authority Some(GtAkS5tYaqi6XQrinuFyqKQkK29SFQsUY9gQ2XpLXLwq)
+New authority Some(GtAk…)
+New authority Some(GtAk…)
 ```
 
 (one for each program’s ProgramData account)
@@ -119,11 +119,11 @@ New authority Some(GtAkS5tYaqi6XQrinuFyqKQkK29SFQsUY9gQ2XpLXLwq)
 
 | Role | Address | Notes |
 |------|---------|--------|
-| NEW_JOE / upgrade authority | `GtAkS5tYaqi6XQrinuFyqKQkK29SFQsUY9gQ2XpLXLwq` | `astro.knots.sol` |
+| NEW_JOE / upgrade authority | `GtAk…` | `astro.knots.sol` |
 | Squads vault / treasury | `9WssADzftzptNnMHLzPZYAFApUfE7qLYChicH1Wh6YD7` | `spacecowboys.sol`; still treasury / NFT authorities as applicable |
 | Squads multisig | `97e8mY66StgYXRuK7Je2t9RAbfosozauSo9avjZzY4GA` | Owner program `SQDS4ep65T869zMMBKyuUq6aD6EgTu8psMjkvj52pCf` |
 | Founder / personal Squads member | not published | Personal member keys stay off this tree |
-| Retired ops key | `EFvgELE1Hb4PC5tbPTAe8v1uEDGee8nwYBMCU42bZRGk` | Do not use |
+| Retired ops key | `EFvg…` | Do not use |
 | $JTX v2 mint | `JTXGnx83s2QZ2MwYkRD1cBKrqQKSdG5oe8vSYW5Zjoe` | Token-2022; context only |
 
 ---

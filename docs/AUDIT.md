@@ -86,6 +86,6 @@ Programs remain **upgradeable** (not immutable). Full assure handover: [`docs/HA
 
 - [x] Freeze commit SHA + tag (see git tag `audit-assure-2026-07-27` after merge)
 - [ ] Publish IDL + verifiable build artifacts for both programs
-- [x] Document upgrade authority (NEW_JOE as of 2026-07-27; prior `9Wss…` recorded)
+- [x] Upgrade authority is documented elsewhere (see the handover doc); the former NEW_JOE authority is treated as leaked
 - [x] Document mainnet trust config PDA initialization state (uninitialized)
 - [x] Provide this `docs/AUDIT.md` + `README.md` + program sources to the firm

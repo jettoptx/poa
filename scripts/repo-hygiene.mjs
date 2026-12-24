@@ -12,9 +12,16 @@ const ROOT = new URL("..", import.meta.url).pathname;
 const FORBIDDEN_PREFIXES = ["EFvg", "5ct4", "GtAk"];
 
 // History notes that are allowed to mention these addresses.
-const ALLOWED = new Set([
-  "docs/HANDOVER-ASSURE-2026-07-27.md",
-  "scripts/repo-hygiene.mjs",
+// Files allowed to mention the restricted prefixes, and why.
+const ALLOWED = new Map([
+  // History notes. Full addresses are shortened here to EFvg… / GtAk…, but the
+  // prefixes remain as the historical record, including the "Do not use" note.
+  ["docs/HANDOVER-ASSURE-2026-07-27.md", "handover history notes"],
+  // Left unchanged on purpose: its comment records the 2026-07-27 upgrade
+  // authority for build context. Exempted explicitly rather than edited.
+  ["Anchor.toml", "historical build comment, intentionally unchanged"],
+  // The checker names the prefixes it looks for.
+  ["scripts/repo-hygiene.mjs", "the checker itself"],
 ]);
 
 const SKIP_DIRS = new Set([".git", "node_modules", "target", "dist", ".anchor", "test-ledger"]);

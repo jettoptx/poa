@@ -56,13 +56,21 @@ pub const LIFETIME_NEVER_EXPIRES: i64 = 0;
 // How many OPTX rewards each tier can claim per 30-day period (resets on tier
 // change or period rollover). Mirrors the `optxRate` field on STAKE_TIERS.
 
-/// MOJO: 12 OPTX/mo.
-pub const MOJO_MINT_CAP: u32 = 12;
+// Monthly OPTX mint caps as enforced on-chain by `mint_optx` in
+// `programs/jett-vault/src/lib.rs` (`BASIC_MINT_CAP` / `UNLIMITED_MINT_CAP`):
+// tier 1 = 222, tier 2 = unlimited, tier 3 is rejected with
+// `InvalidSubscriptionTier`. These constants are not read by any program,
+// SDK code, or test other than the ordering check below; they previously
+// listed 12 / 444 / unlimited from the staking-page display.
 
-/// DOJO: 444 OPTX/mo (2× fiat-equivalent rate).
-pub const DOJO_MINT_CAP: u32 = 444;
+/// Tier 1 (Basic): 222 OPTX/mo, matching `BASIC_MINT_CAP` in jett-vault.
+pub const MOJO_MINT_CAP: u32 = 222;
 
-/// SPACE COWBOY: unlimited.
+/// Tier 2 (Unlimited): no cap, matching `UNLIMITED_MINT_CAP` in jett-vault.
+pub const DOJO_MINT_CAP: u32 = u32::MAX;
+
+/// Tier 3: not a mint tier. `mint_optx` rejects tier 3 (see jett-vault `lib.rs`).
+/// Kept at unlimited; the ordering check below allows it to tie tier 2.
 pub const SPACE_COWBOY_MINT_CAP: u32 = u32::MAX;
 
 // ─── $JTX peg pricing ──────────────────────────────────────────────────────────
@@ -133,7 +141,8 @@ const _: () = {
     assert!(JTX_MOJO_THRESHOLD < JTX_DOJO_THRESHOLD);
     assert!(JTX_DOJO_THRESHOLD < JTX_SPACE_COWBOY_THRESHOLD);
     assert!(MOJO_MINT_CAP < DOJO_MINT_CAP);
-    assert!(DOJO_MINT_CAP < SPACE_COWBOY_MINT_CAP);
+    // Tier 2 is already unlimited, so tier 3 can only tie it (tier 3 is rejected by mint_optx).
+    assert!(DOJO_MINT_CAP <= SPACE_COWBOY_MINT_CAP);
     assert!(MOJO_DURATION_SECONDS < DOJO_DURATION_SECONDS);
     assert!(AARON_AUDIT_COOLDOWN_SECONDS < AARON_AUDIT_FRESHNESS_FOR_NFT_SECONDS);
 };
