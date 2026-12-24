@@ -137,7 +137,7 @@ They can't. The stake transfer moves JTX from their ATA into the stake_vault_ata
 
 ### "What if the JTX mint's transferFee gets re-enabled later?"
 
-It can't. We just revoked `transferFeeConfigAuthority` to `None` in this session. Token-2022 program will reject any future SetAuthority on it. The stake transfer at the program level will always move the full amount.
+It can't. The $JTX v2 mint has no TransferFee extension, so there is no transfer fee and no `transferFeeConfigAuthority` on it. (The earlier note about revoking `transferFeeConfigAuthority` described the legacy v1 mint.) The stake transfer at the program level will always move the full amount.
 
 ### "What if the stake_vault_ata gets drained somehow?"
 

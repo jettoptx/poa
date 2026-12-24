@@ -66,7 +66,9 @@ async function fetchPythUpdate(): Promise<string> {
 }
 
 async function refreshAaronAudit(wallet: string): Promise<void> {
-  const res = await fetch("https://aaron.jettoptics.ai/audit/devnet", {
+  // Base URL from AARON_AUDIT_BASE_URL (see .env.example); defaults to the .si edge.
+  const base = (process.env.AARON_AUDIT_BASE_URL ?? "https://mcp.jettoptics.si").replace(/\/+$/, "");
+  const res = await fetch(`${base}/audit/devnet`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ user_wallet: wallet }),

@@ -23,7 +23,7 @@ On-chain facts, read from mainnet on 2026-12-13:
 
 **The mint authority is not revoked.** It is held by the Space Cowboys treasury Squads vault, so total supply is not provably fixed. Any change (revoke or keep) is a decision for the owner and is executed through a Squads proposal. This file will be updated only after that happens.
 
-The legacy $JTX v1 mint (see README) is a different token; its mint authority is revoked.
+The legacy $JTX v1 mint (`9XpJiKEYzq5yDo5pJzRfjSRMPL2yPfDQXgiN7uYtBhUj`) is a different token; its mint authority is revoked.
 
 **$OPTX** is the public attention token. It is separate from $JTX.
 

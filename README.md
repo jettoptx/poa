@@ -31,7 +31,7 @@ Anchor 0.30.1 · Solana mainnet-beta and devnet · Apache-2.0
 | Jett Vault | `JTX5uXTiZ1M3hJkjv5Cp5F8dr3Jc7nhJbQjCFmgEYA7` | `ExjFkkX3Zogyb5uBeaff8FdKZbjjVHcCHgcaQiP3qQDS` |
 | JTX flywheel (not deployed) | localnet id `Ewz1XZQWGJWUXZtBdXz5DR8sYHZkzKD8LGNGNc5uMWyJ` | `7VwcGhwGygXjNyZVPpuL1mXmSTs9jZXnKDCxy2eMhA9C` |
 
-$JTX v2 mint: `JTXGnx83s2QZ2MwYkRD1cBKrqQKSdG5oe8vSYW5Zjoe`. Upgrade authorities and token facts are recorded in [docs/AUDIT.md](docs/AUDIT.md) and [docs/TOKENOMICS.md](docs/TOKENOMICS.md); re-read the chain before relying on them. Mainnet upgrades go through Squads.
+$JTX v2 mint: `JTXGnx83s2QZ2MwYkRD1cBKrqQKSdG5oe8vSYW5Zjoe`. Token-2022, 9 decimals. Upgrade authorities and token facts are recorded in [docs/AUDIT.md](docs/AUDIT.md) and [docs/TOKENOMICS.md](docs/TOKENOMICS.md); re-read the chain before relying on them. Mainnet upgrades go through Squads.
 
 ## Quickstart
 
