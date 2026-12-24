@@ -47,3 +47,24 @@ export {
   BN,
   AnchorProvider,
 } from "./trust-client";
+
+export {
+  verifyReceipt,
+  parseReceiptInput,
+  decodeAttestationAccount,
+  encodeAttestationAccount,
+  renderDeliveryMarkdown,
+  canonicalJson,
+  sha256Hex,
+  RECEIPT_KIND,
+  RESULT_SCHEMA,
+  PROGRAM_ID_MAINNET as VERIFY_PROGRAM_ID_MAINNET,
+  PROGRAM_ID_DEVNET as VERIFY_PROGRAM_ID_DEVNET,
+} from "./verify-receipt";
+export type {
+  PoaReceiptInput,
+  VerifyReceiptOptions,
+  VerifyReceiptResult,
+  VerifyCheck,
+  AttestationFields,
+} from "./verify-receipt";
