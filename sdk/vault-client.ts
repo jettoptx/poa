@@ -34,6 +34,8 @@ export const AGT_DIMENSION = 3;
 export const AGT_PRECISION = 1_000_000;
 export const BASIC_MINT_CAP = 222;
 export const UNLIMITED_MINT_CAP = 0xFFFFFFFF;
+// Raw units at 9 decimals: 1_000_000n = 0.001 JTX, 100_000_000n = 0.1 JTX (not 1 / 100 JTX).
+// Mirrors programs/jett-vault/src/lib.rs; unused by live instructions.
 export const JTX_BASIC_THRESHOLD = 1_000_000n;
 export const JTX_UNLIMITED_THRESHOLD = 100_000_000n;
 

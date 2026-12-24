@@ -49,7 +49,7 @@ const OPTX_CONFIG = {
   name: "OPTX",
   symbol: "OPTX",
   decimals: 6,
-  totalSupply: 22_000_000 * 10 ** 6, // 22M with 6 decimals
+  totalSupply: 22_000_000 * 10 ** 6, // 22M OPTX with 6 decimals (devnet config). This is OPTX, not JTX: unrelated to the 22M JTX float target.
   uri: "https://jettoptics.ai/tokens/optx.json", // Metadata URI
   description: "JTX OPTX PoA Trust Attestation Token",
 };

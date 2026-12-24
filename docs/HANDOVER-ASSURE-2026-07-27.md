@@ -1,5 +1,7 @@
 # Assure DeFi Handover — Jett Optics PoA / Vault (ready to go)
 
+> **Historical document (accuracy audit 2026-12-14, draft).** It describes the state on 2026-07-27. As read on-chain on 2026-12-14, the PoA Trust upgrade authority is the Squads vault `9Wss…6YD7`, not NEW_JOE; the Jett Vault upgrade authority is still NEW_JOE. Statements below that say both programs are under NEW_JOE are no longer accurate for PoA Trust.
+
 **Date:** 2026-07-27 (America/Denver)  
 **Engagement freeze:** tag [`audit-assure-2026-07-27`](https://github.com/jettoptx/jettoptx-poa-depin/releases/tag/audit-assure-2026-07-27) @ `71eb004d1cd6cd474c62c575db68b9496b9da86b`  
 **Brief:** [`docs/AUDIT.md`](AUDIT.md)  

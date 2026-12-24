@@ -11,10 +11,13 @@
 
 // ─── JTX token mint ────────────────────────────────────────────────────────────
 //
-// Token-2022 mint, 9 decimals, fixed supply 4,399,999.8 JTX, mint+freeze
-// authorities revoked, transferFee 0bps, fee+withhold authorities revoked
-// (mainnet, as of 2026-04-30 — see slots 416797482 / 416797661 for the revoke
-// transactions).
+// $JTX v2 (JTXGnx83s2QZ2MwYkRD1cBKrqQKSdG5oe8vSYW5Zjoe), read on mainnet 2026-12-13:
+// Token-2022 mint, 9 decimals, total supply 100,000,000 JTX, freeze authority
+// none, mint authority ACTIVE (held by the treasury Squads vault
+// 9WssADzftzptNnMHLzPZYAFApUfE7qLYChicH1Wh6YD7), no transfer-fee or hook
+// extension. Comment-only: no program reads these facts. The previous header
+// (fixed supply 4,399,999.8 JTX, authorities revoked, transferFee 0bps) described
+// the legacy v1 mint, not v2. See docs/TOKENOMICS.md.
 
 /// Lowest-unit raw count for 1 JTX (10^9 because JTX uses 9 decimals).
 pub const JTX_DECIMALS_RAW: u64 = 1_000_000_000;
