@@ -1,0 +1,22 @@
+name: Verify receipt
+
+on:
+  push:
+    branches: [main, "cursor/**"]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Install npm packages
+        run: npm install
+      - name: Typecheck verifier
+        run: npx tsc --noEmit --pretty false --strict --esModuleInterop --skipLibCheck --target es2020 --module commonjs --moduleResolution node sdk/verify-receipt.ts scripts/verify-receipt.ts scripts/verify-receipt-http.ts tests/verify-receipt.ts
+      - name: Run receipt verification tests
+        run: npx ts-mocha -p ./tsconfig.json -t 30000 tests/verify-receipt.ts
