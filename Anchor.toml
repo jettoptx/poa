@@ -19,7 +19,7 @@ jtx_flywheel = "7VwcGhwGygXjNyZVPpuL1mXmSTs9jZXnKDCxy2eMhA9C"
 #   jtx_optx_devnet_poa_trustjoe = PoA DePIN program (gaze attestation + OPTX mint)
 #   jett_vault     = Community vault (donations, refunds, AGT, AARON audit)
 # Treasury (9WssA...YD7) remains Squads vault / operational treasury.
-# BPF upgrade authority (live 2026-07-27): GtAkS5tY... (NEW_JOE / astro.knots.sol)
+# BPF upgrade authority (2026-07-27): NEW_JOE / astro.knots.sol (address recorded in docs/HANDOVER-ASSURE-2026-07-27.md)
 # See docs/AUDIT.md + docs/HANDOVER-ASSURE-2026-07-27.md
 [programs.mainnet]
 jtx_optx_devnet_poa_trustjoe = "85sqs4upQiPrvk1NMuyfHVQoW1EGdgk8m2cQb7uMxXTF"

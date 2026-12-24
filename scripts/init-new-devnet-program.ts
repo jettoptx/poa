@@ -27,10 +27,24 @@ const GOAL_LAMPORTS = BigInt(5874) * BigInt(1_000_000_000);
 const PHASE_1_DEADLINE = Math.floor(new Date("2026-08-31T23:59:59Z").getTime() / 1000);
 const PHASE_2_DEADLINE = Math.floor(new Date("2026-12-31T23:59:59Z").getTime() / 1000);
 
+// Reads a public key from an env var. Fails clearly when it is unset or invalid.
+function pubkeyFromEnv(name: string): string {
+  const value = process.env[name]?.trim();
+  if (!value) {
+    throw new Error(`Set ${name} to the base58 public key to use (see .env.example)`);
+  }
+  try {
+    return new PublicKey(value).toBase58();
+  } catch {
+    throw new Error(`${name} is not a valid base58 public key`);
+  }
+}
+
 // 2-of-3 multisig signers for pause/close: founder + JOE agent + 3rd backup.
+// The JOE agent signer comes from JOE_AGENT_PUBKEY (see .env.example).
 const MULTISIG_SIGNERS = [
   "FEUwuvXbbSYTCEhhqgAt2viTsEnromNNDsapoFvyfy3H", // founder
-  "EFvgELE1Hb4PC5tbPTAe8v1uEDGee8nwYBMCU42bZRGk", // JOE agent
+  pubkeyFromEnv("JOE_AGENT_PUBKEY"), // JOE agent
   "FADKaMRVWdgsQXMhdBTLktdZqaEMA2VxmYcuhqhQ5SMC", // deployer (cold-backup)
 ];
 

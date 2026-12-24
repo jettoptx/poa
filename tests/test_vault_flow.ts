@@ -26,7 +26,19 @@ const WALLET_PATH = process.env.ANCHOR_WALLET || `${process.env.HOME}/.config/so
 
 // Known addresses
 const FOUNDER = new PublicKey("FEUwuvXbbSYTCEhhqgAt2viTsEnromNNDsapoFvyfy3H");
-const JOE_WALLET = new PublicKey("EFvgELE1Hb4PC5tbPTAe8v1uEDGee8nwYBMCU42bZRGk");
+// JOE wallet comes from JOE_WALLET_PUBKEY (see .env.example). Fails clearly when unset.
+function pubkeyFromEnv(name: string): PublicKey {
+  const value = process.env[name]?.trim();
+  if (!value) {
+    throw new Error(`Set ${name} to the base58 public key to use (see .env.example)`);
+  }
+  try {
+    return new PublicKey(value);
+  } catch {
+    throw new Error(`${name} is not a valid base58 public key`);
+  }
+}
+const JOE_WALLET = pubkeyFromEnv("JOE_WALLET_PUBKEY");
 const PLACEHOLDER = new PublicKey("11111111111111111111111111111111");
 
 // ─── Anchor Sighash (first 8 bytes of sha256("global:<name>")) ───
