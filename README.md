@@ -205,6 +205,15 @@ anchor deploy --provider.cluster devnet
 | `sdk/jett-sdk.ts` | AGT / biometric proof / AARON risk helpers |
 | `sdk/trust-client.ts` | Anchor client for PoA Trust program |
 | `sdk/vault-client.ts` | Anchor client for Jett Vault |
+| `sdk/verify-receipt.ts` | One-call PoA attestation receipt verifier |
+
+One receipt verification (pass/fail + result hash):
+
+```bash
+npx ts-node scripts/verify-receipt.ts receipt.json --delivery delivery.md
+```
+
+See [SERVICE.md](SERVICE.md) for the AgenC listing draft. This repo does not take payment.
 
 ```typescript
 import { BiometricProof, AgtTensor, AaronRisk } from './sdk/jett-sdk'
