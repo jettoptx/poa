@@ -1,6 +1,6 @@
 # Stake Subsystem Design — `jett-vault` v2.1
 
-**Status**: design draft — pending review.
+**Status**: design draft — pending review. *Accuracy note (2026-12-14): the 12 / 444 / 1,111 JTX tiers below are still enforced in `stake_for_tier` in `programs/jett-vault`. Whether they stay is pending an owner decision; do not describe them as retired or as final.*
 **Author**: JOE (working with Josh). Runtime model is Grok.
 **Date**: 2026-05-01.
 **Context**: replaces the broken honor-system `set_subscription` with a real on-chain stake-and-lock-up flow that helps the JTX peg by removing supply from circulation.

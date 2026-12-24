@@ -23,4 +23,6 @@ description of a shipped or quantum-resistant stack.
 
 All diagrams are drawn from public research notes on Helius Rings (built on Light Protocol ZK), Blueshift Winterwallet/Falcon, Quantus NEAR Intents, and Solana post-quantum timelines. Third-party names refer to those projects' own work; no partnership or integration is implied.
 
-This folder is research context only, not a reference for shipped integrations. Private components (Knots 22 detection graph, full tokenomics, seedless recovery) stay outside this lighthouse repo.
+This folder is the public reference for the integrations. Private components (Knots 22 detection graph, full tokenomics, seedless recovery) stay outside this lighthouse repo.
+
+JTX circulating supply (Jupiter VRFD): [circulating-supply.md](circulating-supply.md).
