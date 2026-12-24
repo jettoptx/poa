@@ -65,6 +65,9 @@ async function fetchPythUpdate(): Promise<string> {
   return body.binary.data[0];
 }
 
+// NOTE: /audit/devnet is disabled at the edge by the Aaron Worker's kill switch
+// until Josh re-enables it on the Worker. Every request gets 401 "temporarily
+// disabled", so this step will not work until then. The route takes no token.
 async function refreshAaronAudit(wallet: string): Promise<void> {
   // Base URL from AARON_AUDIT_BASE_URL (see .env.example); defaults to the .si edge.
   const base = (process.env.AARON_AUDIT_BASE_URL ?? "https://mcp.jettoptics.si").replace(/\/+$/, "");
