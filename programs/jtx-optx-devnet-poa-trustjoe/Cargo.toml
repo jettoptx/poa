@@ -4,7 +4,7 @@ version = "0.1.0"
 description = "JTX OPTX Proof-of-Attention Trust — verified human-compute attestations on Solana"
 edition = "2021"
 license = "Apache-2.0"
-repository = "https://github.com/jettoptx/jettoptx-poa-depin"
+repository = "https://github.com/jettoptx/poa"
 
 [lib]
 crate-type = ["cdylib", "lib"]
@@ -21,6 +21,9 @@ idl-build = ["anchor-lang/idl-build", "anchor-spl/idl-build"]
 # distinguish devnet test transactions from mainnet ones.
 # Use:  anchor build -p jtx-optx-devnet-poa-trustjoe -- --features devnet
 devnet = []
+# DRAFT: off-chain SignedClaim type + verify_claim() stub (returns Unimplemented).
+# Default OFF. Not used by any instruction; no IDL or account-layout change.
+pq-claim = []
 
 [dependencies]
 anchor-lang = { version = "0.30.1", features = ["init-if-needed"] }

@@ -1,0 +1,76 @@
+name: Anchor / Solana build
+
+# Build-only: compiles both Anchor programs to SBF and runs the bankrun
+# review tests against the fresh .so files. No deploy, no keys, no secrets.
+# `cargo-build-sbf` writes a throwaway program keypair next to each .so; it
+# is never uploaded or used.
+
+on:
+  push:
+    branches: [main, "cursor/**"]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+  # Agave CLI release used for cargo-build-sbf, and its SHA-256.
+  AGAVE_VERSION: "v2.1.21"
+  AGAVE_SHA256: "5da3359e296f1e6c13522b874317cb4cfe33e73301a9dc60b1e1435cc133b397"
+  # platform-tools release; Cargo.lock needs edition2024 crates (cargo >= 1.85),
+  # which older platform-tools cannot parse.
+  SBF_TOOLS_VERSION: "v1.52"
+  SBF_OUT_DIR: target/deploy
+
+jobs:
+  sbf-build:
+    name: SBF build + bankrun review tests
+    runs-on: ubuntu-latest
+    steps:
+      # actions/checkout v4.2.2
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+
+      # actions/cache v4.2.3
+      - name: Cache Agave CLI and platform-tools
+        uses: actions/cache@5a3ec84eff668545956fd18022155c47e93e2684
+        with:
+          path: |
+            ~/agave
+            ~/.cache/solana
+          key: agave-${{ env.AGAVE_VERSION }}-tools-${{ env.SBF_TOOLS_VERSION }}
+
+      - name: Install Agave CLI (checksum-verified)
+        run: |
+          set -euo pipefail
+          if [ ! -x "$HOME/agave/solana-release/bin/cargo-build-sbf" ]; then
+            mkdir -p "$HOME/agave" && cd "$HOME/agave"
+            curl -fsSL -o agave.tar.bz2 \
+              "https://github.com/anza-xyz/agave/releases/download/${AGAVE_VERSION}/solana-release-x86_64-unknown-linux-gnu.tar.bz2"
+            echo "${AGAVE_SHA256}  agave.tar.bz2" | sha256sum -c -
+            tar -xjf agave.tar.bz2 && rm agave.tar.bz2
+          fi
+          echo "$HOME/agave/solana-release/bin" >> "$GITHUB_PATH"
+
+      - name: Build PoA Trust (SBF, default features)
+        run: cargo-build-sbf --tools-version "$SBF_TOOLS_VERSION" --manifest-path programs/jtx-optx-devnet-poa-trustjoe/Cargo.toml --sbf-out-dir "$SBF_OUT_DIR"
+
+      - name: Build jett-vault (SBF, default features)
+        run: cargo-build-sbf --tools-version "$SBF_TOOLS_VERSION" --manifest-path programs/jett-vault/Cargo.toml --sbf-out-dir "$SBF_OUT_DIR"
+
+      - name: Record .so hashes
+        run: sha256sum "$SBF_OUT_DIR"/*.so | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: "22"
+
+      - name: Install JS deps
+        # package-lock.json is out of sync with package.json on main, so `npm ci`
+        # fails; install without the lockfile until it is regenerated.
+        run: npm install --no-package-lock --no-save --ignore-scripts --no-audit --no-fund
+
+      - name: Bankrun review tests
+        run: npx ts-mocha -p ./tsconfig.json -t 1000000 tests/pq-review-controls.ts

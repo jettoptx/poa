@@ -1035,3 +1035,9 @@ pub enum HandshakeError {
     #[msg("Entropy value exceeds maximum allowed (1 billion)")]
     EntropyTooHigh,
 }
+
+// DRAFT (default OFF): off-chain signed-claim interface stub. See docs/SIGNED-CLAIM-SPEC.md.
+// Kept at the end of the file so default builds keep identical line numbers
+// (Anchor error origins embed source lines) and identical bytecode.
+#[cfg(feature = "pq-claim")]
+pub mod pq_claim;
