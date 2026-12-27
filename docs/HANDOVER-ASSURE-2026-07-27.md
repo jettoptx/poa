@@ -72,10 +72,10 @@ solana program show JTX5uXTiZ1M3hJkjv5Cp5F8dr3Jc7nhJbQjCFmgEYA7 --url mainnet-be
 
 | When | Action | From → To | Evidence |
 |------|--------|-----------|----------|
-| 2026-07-26 | PoA Trust upgrade authority transfer | `EFvg…` → `9WssADzftzptNnMHLzPZYAFApUfE7qLYChicH1Wh6YD7` | Tx [`4PDYvJX1…`](https://explorer.solana.com/tx/4PDYvJX1q1sFzc9SggFj6AR9UXsPyUkBxDwmZoJWi93udcWDE3viD9HGqUECQ97KSS9x58T636tuKTGVBrQWoks1) |
+| 2026-07-26 | PoA Trust upgrade authority transfer | retired ops key → `9WssADzftzptNnMHLzPZYAFApUfE7qLYChicH1Wh6YD7` | Tx [`4PDYvJX1…`](https://explorer.solana.com/tx/4PDYvJX1q1sFzc9SggFj6AR9UXsPyUkBxDwmZoJWi93udcWDE3viD9HGqUECQ97KSS9x58T636tuKTGVBrQWoks1) |
 | 2026-07-27 | PoA + Vault batch upgrade authority transfer | `9Wss…` → `GtAk…` | Squads v4 **tx index 63** (below) |
 
-`EFvg…` is a **retired** ops key (post SHIELD 2026-07-15). Do not treat it as live upgrade authority.
+The previous ops key is retired (post SHIELD 2026-07-15). Do not treat it as live upgrade authority.
 
 ---
 
@@ -123,7 +123,6 @@ New authority Some(GtAk…)
 | Squads vault / treasury | `9WssADzftzptNnMHLzPZYAFApUfE7qLYChicH1Wh6YD7` | `spacecowboys.sol`; still treasury / NFT authorities as applicable |
 | Squads multisig | `97e8mY66StgYXRuK7Je2t9RAbfosozauSo9avjZzY4GA` | Owner program `SQDS4ep65T869zMMBKyuUq6aD6EgTu8psMjkvj52pCf` |
 | Founder / personal Squads member | not published | Personal member keys stay off this tree |
-| Retired ops key | `EFvg…` | Do not use |
 | $JTX v2 mint | `JTXGnx83s2QZ2MwYkRD1cBKrqQKSdG5oe8vSYW5Zjoe` | Token-2022; context only |
 
 ---
