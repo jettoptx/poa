@@ -1,7 +1,7 @@
 // ============================================================================
 // ASTRO KNOTS VAULT — Test Suite v2.1 (Scrubbed)
 // ============================================================================
-// Tests for jett_vault Anchor program with AGT math, biometric proofs,
+// Tests for jett_optx Anchor program with AGT math, biometric proofs,
 // AARON audit, subscription tiers, and fundraising mechanics.
 //
 // Biometric proof hashes are computed off-chain and passed as opaque
@@ -22,7 +22,7 @@ import { expect } from "chai";
 import { createHash } from "crypto";
 
 // Import the program IDL (generated after anchor build)
-import { JettVault } from "../target/types/jett_vault";
+import { JettOptx } from "../target/types/jett_optx";
 
 // ============================================================================
 // CONSTANTS
@@ -125,11 +125,11 @@ function getAaronAuditPDA(
 // TEST SUITE
 // ============================================================================
 
-describe("jett-vault (Astro Knots v2.1 — Scrubbed)", () => {
+describe("jett-optx (Astro Knots v2.1 — Scrubbed)", () => {
   const provider = AnchorProvider.env();
   anchor.setProvider(provider);
 
-  const program = anchor.workspace.JettVault as Program<JettVault>;
+  const program = anchor.workspace.JettOptx as Program<JettOptx>;
   const programId = program.programId;
 
   // Test wallets

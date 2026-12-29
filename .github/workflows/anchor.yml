@@ -63,8 +63,8 @@ jobs:
       - name: Build PoA Trust (SBF, default features)
         run: cargo-build-sbf --tools-version "$SBF_TOOLS_VERSION" --manifest-path programs/jtx-optx-devnet-poa-trustjoe/Cargo.toml --sbf-out-dir "$SBF_OUT_DIR"
 
-      - name: Build jett-vault (SBF, default features)
-        run: cargo-build-sbf --tools-version "$SBF_TOOLS_VERSION" --manifest-path programs/jett-vault/Cargo.toml --sbf-out-dir "$SBF_OUT_DIR"
+      - name: Build jett-optx (SBF, default features)
+        run: cargo-build-sbf --tools-version "$SBF_TOOLS_VERSION" --manifest-path programs/jett-optx/Cargo.toml --sbf-out-dir "$SBF_OUT_DIR"
 
       - name: Record .so hashes
         run: sha256sum "$SBF_OUT_DIR"/*.so | tee -a "$GITHUB_STEP_SUMMARY"

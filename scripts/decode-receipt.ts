@@ -17,7 +17,7 @@ async function main() {
     Uint8Array.from(JSON.parse(fs.readFileSync(founderPath, "utf8")))
   );
   const provider = new AnchorProvider(conn, new Wallet(founder), { commitment: "confirmed" });
-  const idl = JSON.parse(fs.readFileSync("./target/idl/jett_vault.json", "utf8"));
+  const idl = JSON.parse(fs.readFileSync("./target/idl/jett_optx.json", "utf8"));
   const program: any = new Program(idl as any, provider);
 
   console.log("Receipt:", RECEIPT.toBase58());

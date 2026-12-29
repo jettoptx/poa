@@ -8,13 +8,13 @@ This repository is the **canonical Solana smart-contract source** for Jett Optic
 |--------------------------|---------|------------|
 | `jtx_optx_devnet_poa_trustjoe` | **mainnet** | `85sqs4upQiPrvk1NMuyfHVQoW1EGdgk8m2cQb7uMxXTF` |
 | `jtx_optx_devnet_poa_trustjoe` | devnet | `79nQsecDspUWxvAMyJvK36EUty4yEoP5ssLvHZuNiugF` |
-| `jett_vault` | **mainnet** | `JTX5uXTiZ1M3hJkjv5Cp5F8dr3Jc7nhJbQjCFmgEYA7` |
-| `jett_vault` | devnet | `ExjFkkX3Zogyb5uBeaff8FdKZbjjVHcCHgcaQiP3qQDS` |
+| `jett_optx` | **mainnet** | `JTX5uXTiZ1M3hJkjv5Cp5F8dr3Jc7nhJbQjCFmgEYA7` |
+| `jett_optx` | devnet | `ExjFkkX3Zogyb5uBeaff8FdKZbjjVHcCHgcaQiP3qQDS` |
 
 Source roots:
 
 - `programs/jtx-optx-devnet-poa-trustjoe/`
-- `programs/jett-vault/`
+- `programs/jett-optx/`
 - `crates/shared-constants/`
 
 ## Explicitly out of product scope
@@ -31,7 +31,7 @@ anchor build
 
 # Devnet binaries (alternate program IDs)
 anchor build -p jtx-optx-devnet-poa-trustjoe -- --features devnet
-anchor build -p jett-vault -- --features devnet
+anchor build -p jett-optx -- --features devnet
 ```
 
 Recommended for auditor reproducibility:
@@ -70,7 +70,7 @@ Recommended for auditor reproducibility:
 | Program | Upgrade authority |
 |---------|-------------------|
 | PoA Trust `85sqs…` | Squads vault `9WssADzftzptNnMHLzPZYAFApUfE7qLYChicH1Wh6YD7` (read on-chain 2026-12-14; was NEW_JOE after 2026-07-27) |
-| `jett_vault` `JTX5u…` | NEW_JOE / SNS `astro.knots.sol` (address recorded in the handover doc) |
+| `jett_optx` `JTX5u…` | NEW_JOE / SNS `astro.knots.sol` (address recorded in the handover doc) |
 
 **Previous:** `9WssADzftzptNnMHLzPZYAFApUfE7qLYChicH1Wh6YD7` (Squads vault / treasury).  
 **Transfer executed 2026-07-27** via Squads v4 multisig `97e8mY66…` transaction index **63** (2-of-2 approvals: Founder member + NEW_JOE; personal founder pubkey redacted in the public handover).  

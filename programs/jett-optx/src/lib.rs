@@ -1,5 +1,5 @@
 // ============================================================================
-// ASTRO KNOTS VAULT ΓÇö jett_vault Anchor Program v2.1
+// ASTRO KNOTS VAULT ΓÇö jett_optx Anchor Program v2.1
 // ============================================================================
 //
 // On-chain realization of the DePIN biometric authentication protocol:
@@ -59,7 +59,7 @@ use anchor_spl::token_interface::{
     TokenInterface, TransferChecked,
 };
 // `shared_constants` carries the canonical tier thresholds, mint caps, and
-// pricing values used by both jett-vault and jtx-buy-vault. Imported as
+// pricing values used by both jett-optx and jtx-buy-vault. Imported as
 // `shared` for terseness; original Cargo dep is `shared-constants`.
 use shared_constants as shared;
 // Pyth Solana Receiver SDK ΓÇö on-chain SOL/USD oracle reads via wormhole-relayed
@@ -144,7 +144,7 @@ pub const DEFAULT_SOL_PRICE_USDC: u64 = 133_000_000; // $133.00 in 6-decimal USD
 // ============================================================================
 
 #[program]
-pub mod jett_vault {
+pub mod jett_optx {
     use super::*;
 
     // ========================================================================

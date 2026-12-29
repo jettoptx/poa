@@ -117,7 +117,7 @@ async function main() {
     [Buffer.from("aaron_audit"), agtPda.toBuffer()], PROGRAM_ID
   );
 
-  const idl = JSON.parse(fs.readFileSync("./target/idl/jett_vault.json", "utf8"));
+  const idl = JSON.parse(fs.readFileSync("./target/idl/jett_optx.json", "utf8"));
   const userProvider = new AnchorProvider(conn, new Wallet(testWallet), { commitment: "confirmed" });
   const userProgram: any = new Program(idl, userProvider);
   const deployerProvider = new AnchorProvider(conn, new Wallet(deployer), { commitment: "confirmed" });

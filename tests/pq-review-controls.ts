@@ -5,7 +5,7 @@
 // compiled programs in an in-memory bank:
 //   PoA Trust : double-finalize, replay after close_handshake, revoke,
 //               paused mint, paused initiate
-//   jett-vault: set_subscription -> Deprecated, aaron_operator must be in
+//   jett-optx: set_subscription -> Deprecated, aaron_operator must be in
 //               multisig_signers, paused mint, revoke, set_paused
 //               cross-action approval mixing (documents current behaviour, T8)
 //
@@ -47,7 +47,7 @@ function localnetId(name: string): string {
 }
 
 const TRUST_ID = new PublicKey(process.env.POA_TRUST_PROGRAM_ID || localnetId("jtx_optx_devnet_poa_trustjoe"))
-const VAULT_ID = new PublicKey(process.env.POA_VAULT_PROGRAM_ID || localnetId("jett_vault"))
+const VAULT_ID = new PublicKey(process.env.POA_VAULT_PROGRAM_ID || localnetId("jett_optx"))
 const TOKEN_2022_ID = TOKEN_2022_PROGRAM_ID
 
 // ── encoding helpers ────────────────────────────────────────────────────────
@@ -117,7 +117,7 @@ function token2022Account(mint: PublicKey, owner: PublicKey) {
 
 // ── PoA Trust error codes (HandshakeError, 6000 + index) ────────────────────
 const E = { UnauthorizedSigner: 6004, AlreadyFinalized: 6005, AlreadyRevoked: 6006, ProtocolPaused: 6013 }
-// ── jett-vault error codes (VaultError, 6000 + index) ───────────────────────
+// ── jett-optx error codes (VaultError, 6000 + index) ───────────────────────
 const V = { VaultPaused: 6000, AttestationRevoked: 6015, UnauthorizedAaronOperator: 6026, Deprecated: 6027 }
 
 describe("pq-review: PoA Trust claimed controls (bankrun)", () => {
@@ -232,7 +232,7 @@ describe("pq-review: PoA Trust claimed controls (bankrun)", () => {
   })
 })
 
-describe("pq-review: jett-vault claimed controls (bankrun)", () => {
+describe("pq-review: jett-optx claimed controls (bankrun)", () => {
   let ctx: ProgramTestContext
   const founder = Keypair.generate()
   const s1 = Keypair.generate(), s2 = Keypair.generate(), s3 = Keypair.generate()
@@ -259,7 +259,7 @@ describe("pq-review: jett-vault claimed controls (bankrun)", () => {
   }
 
   before(async () => {
-    ctx = await start([{ name: "jett_vault", programId: VAULT_ID }], [
+    ctx = await start([{ name: "jett_optx", programId: VAULT_ID }], [
       fund(founder.publicKey), fund(s1.publicKey), fund(s2.publicKey), fund(s3.publicKey), fund(user.publicKey), fund(outsider.publicKey),
     ])
     const now = (await ctx.banksClient.getClock()).unixTimestamp

@@ -1,7 +1,7 @@
 /**
  * $JTX tokenomics constants (v2 mint).
  *
- * POLICY TARGETS, NOT ENFORCED ON-CHAIN. Neither PoA Trust nor Jett Vault caps,
+ * POLICY TARGETS, NOT ENFORCED ON-CHAIN. Neither PoA Trust nor Jett OPTX caps,
  * mints, or gates $JTX supply. The float target is a treasury policy.
  * Chain facts below were read from mainnet on 2026-12-13; the mint authority is
  * still ACTIVE (held by the treasury Squads vault). Re-read the chain before

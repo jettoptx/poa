@@ -1,5 +1,5 @@
 /**
- * One-shot initialization for the new devnet jett-vault program at
+ * One-shot initialization for the new devnet jett-optx program at
  * CFXw63o3bH6mRHukLF495rKaU1bp5eqbnyVT3xNFitsz. Calls initialize_vault
  * + bootstraps AGT + AARON audit for the founder so the smoke-test path
  * works end-to-end immediately.
@@ -64,7 +64,7 @@ async function main() {
   // IDL points at the source declare_id! (mainnet ID). We override the
   // anchor Program's programId when constructing it so the right addresses
   // are used for PDA derivation and ix building.
-  const idl = JSON.parse(fs.readFileSync("./target/idl/jett_vault.json", "utf8"));
+  const idl = JSON.parse(fs.readFileSync("./target/idl/jett_optx.json", "utf8"));
   idl.address = PROGRAM_ID.toBase58();
   // Anchor 0.30 stores program ID under metadata.address in IDL — patch both.
   if (idl.metadata) idl.metadata.address = PROGRAM_ID.toBase58();

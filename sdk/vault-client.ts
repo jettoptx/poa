@@ -1,7 +1,7 @@
 // ============================================================================
 // ASTRO KNOTS VAULT — TypeScript SDK (vault-client.ts) v2.1
 // ============================================================================
-// Client SDK for interacting with the jett_vault Anchor program.
+// Client SDK for interacting with the jett_optx Anchor program.
 // Includes AGT attestation, biometric proofs, AARON audit, and subscriptions.
 //
 // Biometric proof hashes are computed off-chain by the JETT Auth SDK
@@ -35,7 +35,7 @@ export const AGT_PRECISION = 1_000_000;
 export const BASIC_MINT_CAP = 222;
 export const UNLIMITED_MINT_CAP = 0xFFFFFFFF;
 // Raw units at 9 decimals: 1_000_000n = 0.001 JTX, 100_000_000n = 0.1 JTX (not 1 / 100 JTX).
-// Mirrors programs/jett-vault/src/lib.rs; unused by live instructions.
+// Mirrors programs/jett-optx/src/lib.rs; unused by live instructions.
 export const JTX_BASIC_THRESHOLD = 1_000_000n;
 export const JTX_UNLIMITED_THRESHOLD = 100_000_000n;
 
@@ -221,7 +221,7 @@ export class VaultClient {
   constructor(provider: AnchorProvider, programId?: PublicKey) {
     this.provider = provider;
     this.programId = programId || VAULT_PROGRAM_ID;
-    this.program = anchor.workspace.JettVault as Program;
+    this.program = anchor.workspace.JettOptx as Program;
   }
 
   // ========================================================================

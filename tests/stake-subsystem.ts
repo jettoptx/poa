@@ -1,5 +1,5 @@
 // ============================================================================
-// JETT-VAULT v2.1 — Stake Subsystem Test Suite (B3.6)
+// JETT-OPTX v2.1 — Stake Subsystem Test Suite (B3.6)
 // ============================================================================
 // Covers the 9 stake-subsystem cases from the v2.1 design
 // (see docs/stake-subsystem-design.md):
@@ -43,7 +43,7 @@ import {
 import { expect } from "chai";
 import { createHash } from "crypto";
 
-import { JettVault } from "../target/types/jett_vault";
+import { JettOptx } from "../target/types/jett_optx";
 
 // ─── shared-constants mirror (must match programs/shared-constants/src/lib.rs) ─
 const JTX_DECIMALS_RAW = new BN("1000000000"); // 9 decimals
@@ -109,18 +109,18 @@ interface TierUser {
 // SUITE
 // ============================================================================
 
-describe("jett-vault v2.1 — stake subsystem", function () {
+describe("jett-optx v2.1 — stake subsystem", function () {
   this.timeout(120_000);
 
   const provider = AnchorProvider.env();
   anchor.setProvider(provider);
-  const program = anchor.workspace.JettVault as Program<JettVault>;
+  const program = anchor.workspace.JettOptx as Program<JettOptx>;
   const programId = program.programId;
   const connection = provider.connection;
   const founder = (provider.wallet as anchor.Wallet).payer;
 
-  // Multisig signers (must match those used in jett-vault.ts if it ran first;
-  // otherwise we initialize with our own and skip jett-vault.ts coordination).
+  // Multisig signers (must match those used in jett-optx.ts if it ran first;
+  // otherwise we initialize with our own and skip jett-optx.ts coordination).
   const multisigSigner2 = Keypair.generate();
   const multisigSigner3 = Keypair.generate();
 
@@ -144,7 +144,7 @@ describe("jett-vault v2.1 — stake subsystem", function () {
   before(async () => {
     [vaultConfigPDA] = getVaultConfigPDA(programId);
 
-    // Idempotent vault init — fine to noop if jett-vault.ts already ran.
+    // Idempotent vault init — fine to noop if jett-optx.ts already ran.
     const existing = await connection.getAccountInfo(vaultConfigPDA);
     if (!existing) {
       const now = Math.floor(Date.now() / 1000);

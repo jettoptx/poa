@@ -1,6 +1,6 @@
 # Assure DeFi Handover — Jett Optics PoA / Vault (ready to go)
 
-> **Historical document (accuracy audit 2026-12-14, draft).** It describes the state on 2026-07-27. As read on-chain on 2026-12-14, the PoA Trust upgrade authority is the Squads vault `9Wss…6YD7`, not NEW_JOE; the Jett Vault upgrade authority is still NEW_JOE. Statements below that say both programs are under NEW_JOE are no longer accurate for PoA Trust.
+> **Historical document (accuracy audit 2026-12-14, draft).** It describes the state on 2026-07-27. As read on-chain on 2026-12-14, the PoA Trust upgrade authority is the Squads vault `9Wss…6YD7`, not NEW_JOE; the Jett OPTX upgrade authority is still NEW_JOE. Statements below that say both programs are under NEW_JOE are no longer accurate for PoA Trust.
 
 **Date:** 2026-07-27 (America/Denver)  
 **Engagement freeze:** tag [`audit-assure-2026-07-27`](https://github.com/jettoptx/jettoptx-poa-depin/releases/tag/audit-assure-2026-07-27) @ `71eb004d1cd6cd474c62c575db68b9496b9da86b`  
@@ -18,7 +18,7 @@ This document is the **post-authority-transfer** handover for Assure. On-chain u
 | Item | Status |
 |------|--------|
 | Source freeze tag | Ready — `audit-assure-2026-07-27` |
-| In-scope programs | PoA Trust + Jett Vault (mainnet IDs below) |
+| In-scope programs | PoA Trust + Jett OPTX (mainnet IDs below) |
 | BPF upgrade authority | **Transferred** → `GtAk…` |
 | Immutable | **No** (upgradeable; authority is explicit pubkey) |
 | Mainnet PoA `protocol-config` PDA | **Uninitialized** (documented intentional state) |
@@ -33,16 +33,16 @@ This document is the **post-authority-transfer** handover for Assure. On-chain u
 | Program | Crate / module | Program ID | Explorer |
 |---------|----------------|------------|----------|
 | PoA Trust | `jtx_optx_devnet_poa_trustjoe` | `85sqs4upQiPrvk1NMuyfHVQoW1EGdgk8m2cQb7uMxXTF` | [link](https://explorer.solana.com/address/85sqs4upQiPrvk1NMuyfHVQoW1EGdgk8m2cQb7uMxXTF) |
-| Jett Vault | `jett_vault` | `JTX5uXTiZ1M3hJkjv5Cp5F8dr3Jc7nhJbQjCFmgEYA7` | [link](https://explorer.solana.com/address/JTX5uXTiZ1M3hJkjv5Cp5F8dr3Jc7nhJbQjCFmgEYA7) |
+| Jett OPTX | `jett_optx` | `JTX5uXTiZ1M3hJkjv5Cp5F8dr3Jc7nhJbQjCFmgEYA7` | [link](https://explorer.solana.com/address/JTX5uXTiZ1M3hJkjv5Cp5F8dr3Jc7nhJbQjCFmgEYA7) |
 
 **ProgramData accounts (for authority verification):**
 
 | Program | ProgramData |
 |---------|-------------|
 | PoA Trust | `J1wW1fm5ecKRrmkZK2XmZYaEPg3Y6sqweqikBzTDNZnj` |
-| Jett Vault | `8ZbXqDyY1ivLiLHJHgMBfZutvyT1y92i96nGRvnMpb7e` |
+| Jett OPTX | `8ZbXqDyY1ivLiLHJHgMBfZutvyT1y92i96nGRvnMpb7e` |
 
-Source roots: `programs/jtx-optx-devnet-poa-trustjoe/`, `programs/jett-vault/`, `crates/shared-constants/`.
+Source roots: `programs/jtx-optx-devnet-poa-trustjoe/`, `programs/jett-optx/`, `crates/shared-constants/`.
 
 ---
 
@@ -53,7 +53,7 @@ Source roots: `programs/jtx-optx-devnet-poa-trustjoe/`, `programs/jett-vault/`, 
 | **Live authority** | `GtAk…` |
 | **Label** | NEW_JOE (ops) |
 | **SNS** | `astro.knots.sol` |
-| **Applies to** | Both PoA Trust and Jett Vault |
+| **Applies to** | Both PoA Trust and Jett OPTX |
 | **Authority option** | `Some(pubkey)` — **not** `None` / immutable |
 
 ### Reproduce (read-only)
