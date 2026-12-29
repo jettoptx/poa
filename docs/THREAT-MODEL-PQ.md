@@ -10,7 +10,7 @@
 | In scope | Out of scope |
 |---|---|
 | `programs/jtx-optx-devnet-poa-trustjoe` (PoA Trust): `initiate_handshake` → `submit_gaze_attestation` → `submit_compute_proof` → `finalize_attestation` → `mint_optx`, plus `revoke_attestation`, `close_handshake`, `set_paused` | Off-chain gaze engine, AARON node internals, jettauth/core services |
-| `programs/jett-vault`: `create_agt_attestation`, `aaron_audit` / `refresh_aaron_audit`, `mint_optx`, `set_subscription` (deprecated stub), `set_paused` (2-of-3), `revoke_attestation`, `link_attestation` | Token economics, pricing, staking tiers (see `docs/TOKENOMICS.md`) |
+| `programs/jett-optx`: `create_agt_attestation`, `aaron_audit` / `refresh_aaron_audit`, `mint_optx`, `set_subscription` (deprecated stub), `set_paused` (2-of-3), `revoke_attestation`, `link_attestation` | Token economics, pricing, staking tiers (see `docs/TOKENOMICS.md`) |
 | The role of the Solana transaction signer and the upgrade authority | Key custody procedures (handled outside this repo) |
 
 ## 2. Where security comes from on-chain today
@@ -84,9 +84,9 @@ not expired (`now < expires_at`, 1 hour from initiate), both halves submitted,
 | T5 | `revoke_attestation` sets `is_valid = false` but does not claw back allowance already credited to `UserEntropy`. `mint_optx` does not look at any attestation. | Revoking after finalize does not stop minting the allowance it produced. | Medium |
 | T6 | `Attestation.optx_minted` is never updated (always 0). | Off-chain readers cannot use it to reconcile mints per attestation. | Low |
 | T7 | `close_handshake` frees the Handshake PDA once complete; a new Handshake with the same `handshake_id` can then be initiated. | Re-finalize is still blocked because `Attestation` with the same seeds already exists (Anchor `init` fails). Test coverage for this is in `tests/pq-review-controls.ts`. | Info |
-| T8 | jett-vault `set_paused`: `multisig_approvals` is not reset when `pending_action` changes between pause (1) and unpause (2). | One signer's "pause" approval plus another's "unpause" approval reaches the threshold and executes whichever was sent last. `approve_migrate_action` does reset on a change of action; `set_paused` does not. | Medium |
-| T9 | jett-vault `mint_optx` records an amount but performs no token CPI ("JOE handles the SPL mint off-chain"). | The on-chain cap is bookkeeping only; real issuance depends on an off-chain actor. | Info / design |
-| T10 | jett-vault `aaron_operator` gate is membership in `multisig_signers`, i.e. the same 3 keys that control pause. | Compromise of any one roster key allows writing audits. | Info |
+| T8 | jett-optx `set_paused`: `multisig_approvals` is not reset when `pending_action` changes between pause (1) and unpause (2). | One signer's "pause" approval plus another's "unpause" approval reaches the threshold and executes whichever was sent last. `approve_migrate_action` does reset on a change of action; `set_paused` does not. | Medium |
+| T9 | jett-optx `mint_optx` records an amount but performs no token CPI ("JOE handles the SPL mint off-chain"). | The on-chain cap is bookkeeping only; real issuance depends on an off-chain actor. | Info / design |
+| T10 | jett-optx `aaron_operator` gate is membership in `multisig_signers`, i.e. the same 3 keys that control pause. | Compromise of any one roster key allows writing audits. | Info |
 
 These are review notes against `b78ac5b`, not fixes. Any fix changes program
 behaviour and goes through the normal review and Josh's approval.

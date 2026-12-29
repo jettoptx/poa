@@ -16,7 +16,7 @@ Anchor 0.30.1 · Solana mainnet-beta and devnet · Apache-2.0
 | Area | Path | Status |
 |--|--|--|
 | **PoA Trust** program: handshake, gaze attestation, compute proof, finalize, OPTX mint accounting, revoke, pause | `programs/jtx-optx-devnet-poa-trustjoe` | Deployed on mainnet |
-| **Jett Vault** program: contributions, AGT attestations, AARON audit stamp, stake paths, donor NFT | `programs/jett-vault` | Deployed on mainnet |
+| **Jett OPTX** program: contributions, AGT attestations, AARON audit stamp, stake paths, donor NFT | `programs/jett-optx` | Deployed on mainnet |
 | **TypeScript SDK**: AGT helpers, PoA Trust client, vault client, tokenomics constants | `sdk/` | Library code |
 | **Receipt verification utility**: one receipt in, pass/fail plus a deterministic result hash out | `sdk/verify-receipt.ts`, `scripts/verify-receipt*.ts`, [SERVICE.md](SERVICE.md) | **Draft.** Future AgenC service; not listed, takes no payment |
 | **JTX flywheel** program: JTX/JTO pool with a fee indexed to staked weight | `programs/jtx-flywheel`, [docs/jtx-flywheel.md](docs/jtx-flywheel.md) | **Not deployed.** Archive import; run its test suite before any deploy |
@@ -28,7 +28,7 @@ Anchor 0.30.1 · Solana mainnet-beta and devnet · Apache-2.0
 | Program | Mainnet | Devnet (`--features devnet`) |
 |--|--|--|
 | PoA Trust | `85sqs4upQiPrvk1NMuyfHVQoW1EGdgk8m2cQb7uMxXTF` | `79nQsecDspUWxvAMyJvK36EUty4yEoP5ssLvHZuNiugF` |
-| Jett Vault | `JTX5uXTiZ1M3hJkjv5Cp5F8dr3Jc7nhJbQjCFmgEYA7` | `ExjFkkX3Zogyb5uBeaff8FdKZbjjVHcCHgcaQiP3qQDS` |
+| Jett OPTX | `JTX5uXTiZ1M3hJkjv5Cp5F8dr3Jc7nhJbQjCFmgEYA7` | `ExjFkkX3Zogyb5uBeaff8FdKZbjjVHcCHgcaQiP3qQDS` |
 | JTX flywheel (not deployed) | localnet id `Ewz1XZQWGJWUXZtBdXz5DR8sYHZkzKD8LGNGNc5uMWyJ` | `7VwcGhwGygXjNyZVPpuL1mXmSTs9jZXnKDCxy2eMhA9C` |
 
 $JTX v2 mint: `JTXGnx83s2QZ2MwYkRD1cBKrqQKSdG5oe8vSYW5Zjoe`. Token-2022, 9 decimals. Upgrade authorities and token facts are recorded in [docs/AUDIT.md](docs/AUDIT.md) and [docs/TOKENOMICS.md](docs/TOKENOMICS.md); re-read the chain before relying on them. Mainnet upgrades go through Squads.
@@ -47,7 +47,7 @@ cargo test
 npm run test:verify-receipt
 ```
 
-Build for devnet program IDs with `anchor build -p jett-vault -- --features devnet`.
+Build for devnet program IDs with `anchor build -p jett-optx -- --features devnet`.
 
 ### Verify one PoA receipt
 
@@ -90,7 +90,7 @@ Before merging changes to on-chain programs, use [docs/MAINNET-PREMERGE-CHECKLIS
 ## Layout
 
 ```text
-programs/    PoA Trust, Jett Vault, JTX flywheel
+programs/    PoA Trust, Jett OPTX, JTX flywheel
 crates/      shared-constants
 sdk/         TypeScript clients and receipt verifier
 scripts/     deploy, init, and verification helpers

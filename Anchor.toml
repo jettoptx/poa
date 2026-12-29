@@ -4,26 +4,26 @@ skip-lint = false
 
 [programs.localnet]
 jtx_optx_devnet_poa_trustjoe = "85sqs4upQiPrvk1NMuyfHVQoW1EGdgk8m2cQb7uMxXTF"
-jett_vault = "JTX5uXTiZ1M3hJkjv5Cp5F8dr3Jc7nhJbQjCFmgEYA7"
+jett_optx = "JTX5uXTiZ1M3hJkjv5Cp5F8dr3Jc7nhJbQjCFmgEYA7"
 jtx_flywheel = "Ewz1XZQWGJWUXZtBdXz5DR8sYHZkzKD8LGNGNc5uMWyJ"
 
 # Devnet — separate program IDs so Phantom Blowfish can distinguish
 # devnet test transactions from mainnet ones. Build with:
-#   anchor build -p jett-vault -- --features devnet
+#   anchor build -p jett-optx -- --features devnet
 [programs.devnet]
 jtx_optx_devnet_poa_trustjoe = "79nQsecDspUWxvAMyJvK36EUty4yEoP5ssLvHZuNiugF"
-jett_vault = "ExjFkkX3Zogyb5uBeaff8FdKZbjjVHcCHgcaQiP3qQDS"
+jett_optx = "ExjFkkX3Zogyb5uBeaff8FdKZbjjVHcCHgcaQiP3qQDS"
 jtx_flywheel = "7VwcGhwGygXjNyZVPpuL1mXmSTs9jZXnKDCxy2eMhA9C"
 
 # Mainnet — JTX protocol live as of 2026-05-23
 #   jtx_optx_devnet_poa_trustjoe = PoA DePIN program (gaze attestation + OPTX mint)
-#   jett_vault     = Community vault (donations, refunds, AGT, AARON audit)
+#   jett_optx     = Community vault (donations, refunds, AGT, AARON audit)
 # Treasury (9WssA...YD7) remains Squads vault / operational treasury.
 # BPF upgrade authority (2026-07-27): NEW_JOE / astro.knots.sol (address recorded in docs/HANDOVER-ASSURE-2026-07-27.md)
 # See docs/AUDIT.md + docs/HANDOVER-ASSURE-2026-07-27.md
 [programs.mainnet]
 jtx_optx_devnet_poa_trustjoe = "85sqs4upQiPrvk1NMuyfHVQoW1EGdgk8m2cQb7uMxXTF"
-jett_vault = "JTX5uXTiZ1M3hJkjv5Cp5F8dr3Jc7nhJbQjCFmgEYA7"
+jett_optx = "JTX5uXTiZ1M3hJkjv5Cp5F8dr3Jc7nhJbQjCFmgEYA7"
 jtx_flywheel = "Ewz1XZQWGJWUXZtBdXz5DR8sYHZkzKD8LGNGNc5uMWyJ"
 
 [registry]

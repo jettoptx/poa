@@ -1,5 +1,5 @@
 [package]
-name = "jett-vault"
+name = "jett-optx"
 version = "2.0.0"
 description = "ASTRO KNOTS VAULT — AGT Attestation + AARON Audit + Fundraising"
 edition = "2021"
@@ -8,7 +8,7 @@ repository = "https://github.com/jettoptx/poa"
 
 [lib]
 crate-type = ["cdylib", "lib"]
-name = "jett_vault"
+name = "jett_optx"
 
 [features]
 no-entrypoint = []

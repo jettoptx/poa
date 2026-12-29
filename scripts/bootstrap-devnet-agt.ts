@@ -109,7 +109,7 @@ async function main() {
 
   // Load IDL + build Anchor Program against founder's provider (default).
   const idl = JSON.parse(
-    fs.readFileSync("./target/idl/jett_vault.json", "utf8")
+    fs.readFileSync("./target/idl/jett_optx.json", "utf8")
   );
   const founderProvider = new AnchorProvider(
     conn,

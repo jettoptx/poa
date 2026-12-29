@@ -38,7 +38,7 @@ async function main() {
   const conn = new Connection("https://api.devnet.solana.com", "confirmed");
   const user = load(walletPath);
   const provider = new AnchorProvider(conn, new Wallet(user), { commitment: "confirmed" });
-  const idl = JSON.parse(fs.readFileSync("./target/idl/jett_vault.json", "utf8"));
+  const idl = JSON.parse(fs.readFileSync("./target/idl/jett_optx.json", "utf8"));
   const program: any = new Program(idl, provider);
 
   const [vault] = PublicKey.findProgramAddressSync([Buffer.from("vault_config")], PROGRAM_ID);

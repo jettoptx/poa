@@ -1,5 +1,5 @@
 // ============================================================================
-// JETT-VAULT v2.1 — Bankrun-only test for post-expiry unstake (case d)
+// JETT-OPTX v2.1 — Bankrun-only test for post-expiry unstake (case d)
 // ============================================================================
 // The mocha+real-validator suite at tests/stake-subsystem.ts covers 9 of the
 // 10 B3.6 cases. The one it can't cover is post-expiry unstake success —
@@ -48,7 +48,7 @@ import { expect } from "chai"
 import { createHash } from "crypto"
 import * as path from "path"
 
-import { JettVault } from "../target/types/jett_vault"
+import { JettOptx } from "../target/types/jett_optx"
 
 // ─── Constants (mirror tests/stake-subsystem.ts) ──────────────────────────────
 const JTX_DECIMALS_RAW = new BN("1000000000")
@@ -117,12 +117,12 @@ async function createToken2022Mint(
 
 // ============================================================================
 
-describe("jett-vault v2.1 — bankrun post-expiry unstake (case d)", function () {
+describe("jett-optx v2.1 — bankrun post-expiry unstake (case d)", function () {
   this.timeout(60_000)
 
   let context: ProgramTestContext
   let provider: BankrunProvider
-  let program: Program<JettVault>
+  let program: Program<JettOptx>
 
   // Test fixture wallets — fresh keypairs, funded via bankrun's setAccount.
   const founder = Keypair.generate()
@@ -139,12 +139,12 @@ describe("jett-vault v2.1 — bankrun post-expiry unstake (case d)", function ()
   let stakePositionPda: PublicKey
 
   before(async () => {
-    // startAnchor loads target/deploy/jett_vault.so under the program ID
+    // startAnchor loads target/deploy/jett_optx.so under the program ID
     // we declare. Pass empty programs/accounts arrays — the SDK auto-loads
     // from Anchor.toml / target/deploy.
     context = await startAnchor(
       path.resolve(__dirname, ".."),
-      [{ name: "jett_vault", programId: VAULT_PROGRAM_ID }],
+      [{ name: "jett_optx", programId: VAULT_PROGRAM_ID }],
       [
         // Pre-fund our test wallets with 100 SOL each.
         {
@@ -187,9 +187,9 @@ describe("jett-vault v2.1 — bankrun post-expiry unstake (case d)", function ()
     )
     provider = new BankrunProvider(context, new anchor.Wallet(founder))
     anchor.setProvider(provider)
-    program = new Program<JettVault>(
+    program = new Program<JettOptx>(
       // eslint-disable-next-line @typescript-eslint/no-var-requires
-      require("../target/idl/jett_vault.json"),
+      require("../target/idl/jett_optx.json"),
       provider
     )
 

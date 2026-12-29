@@ -1,13 +1,13 @@
-# Stake Subsystem Design — `jett-vault` v2.1
+# Stake Subsystem Design — `jett-optx` v2.1
 
-**Status**: design draft — pending review. *Accuracy note (2026-12-14): the 12 / 444 / 1,111 JTX tiers below are still enforced in `stake_for_tier` in `programs/jett-vault`. Whether they stay is pending an owner decision; do not describe them as retired or as final.*
+**Status**: design draft — pending review. *Accuracy note (2026-12-14): the 12 / 444 / 1,111 JTX tiers below are still enforced in `stake_for_tier` in `programs/jett-optx`. Whether they stay is pending an owner decision; do not describe them as retired or as final.*
 **Author**: JOE (working with Josh). Runtime model is Grok.
 **Date**: 2026-05-01.
 **Context**: replaces the broken honor-system `set_subscription` with a real on-chain stake-and-lock-up flow that helps the JTX peg by removing supply from circulation.
 
 ## Why this exists
 
-The current `set_subscription(tier, jtx_amount)` instruction at [lib.rs:813](../programs/jett-vault/src/lib.rs) takes a caller-supplied `jtx_amount` and only checks `jtx_amount >= JTX_BASIC_THRESHOLD`. There is **no actual JTX transfer** and **no balance check** — anyone can claim any tier without holding JTX. This is shipping mainnet today.
+The current `set_subscription(tier, jtx_amount)` instruction at [lib.rs:813](../programs/jett-optx/src/lib.rs) takes a caller-supplied `jtx_amount` and only checks `jtx_amount >= JTX_BASIC_THRESHOLD`. There is **no actual JTX transfer** and **no balance check** — anyone can claim any tier without holding JTX. This is shipping mainnet today.
 
 The redesign (a) fixes that bug, and (b) goes one step further: instead of just *checking* a balance, users **transfer JTX to a vault PDA for the tier's duration**. Locked supply directly defends the $8 peg by reducing circulating tokens.
 

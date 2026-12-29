@@ -1,7 +1,7 @@
 //! Shared constants for the JTX/OPTX on-chain programs.
 //!
 //! Single source of truth for tier thresholds, mint caps, $JTX peg price, and
-//! Pyth oracle feed addresses. Imported by `jett-vault`, the upcoming
+//! Pyth oracle feed addresses. Imported by `jett-optx`, the upcoming
 //! `jtx-buy-vault`, and `jtx-optx-devnet-poa-trustjoe` so threshold/price values cannot
 //! desync across program upgrades.
 //!
@@ -57,19 +57,19 @@ pub const LIFETIME_NEVER_EXPIRES: i64 = 0;
 // change or period rollover). Mirrors the `optxRate` field on STAKE_TIERS.
 
 // Monthly OPTX mint caps as enforced on-chain by `mint_optx` in
-// `programs/jett-vault/src/lib.rs` (`BASIC_MINT_CAP` / `UNLIMITED_MINT_CAP`):
+// `programs/jett-optx/src/lib.rs` (`BASIC_MINT_CAP` / `UNLIMITED_MINT_CAP`):
 // tier 1 = 222, tier 2 = unlimited, tier 3 is rejected with
 // `InvalidSubscriptionTier`. These constants are not read by any program,
 // SDK code, or test other than the ordering check below; they previously
 // listed 12 / 444 / unlimited from the staking-page display.
 
-/// Tier 1 (Basic): 222 OPTX/mo, matching `BASIC_MINT_CAP` in jett-vault.
+/// Tier 1 (Basic): 222 OPTX/mo, matching `BASIC_MINT_CAP` in jett-optx.
 pub const MOJO_MINT_CAP: u32 = 222;
 
-/// Tier 2 (Unlimited): no cap, matching `UNLIMITED_MINT_CAP` in jett-vault.
+/// Tier 2 (Unlimited): no cap, matching `UNLIMITED_MINT_CAP` in jett-optx.
 pub const DOJO_MINT_CAP: u32 = u32::MAX;
 
-/// Tier 3: not a mint tier. `mint_optx` rejects tier 3 (see jett-vault `lib.rs`).
+/// Tier 3: not a mint tier. `mint_optx` rejects tier 3 (see jett-optx `lib.rs`).
 /// Kept at unlimited; the ordering check below allows it to tie tier 2.
 pub const SPACE_COWBOY_MINT_CAP: u32 = u32::MAX;
 
@@ -85,7 +85,7 @@ pub const JTX_PRICE_USDC: u64 = 8_000_000;
 // ─── AARON gaze-attestation freshness ──────────────────────────────────────────
 
 /// Minimum seconds between two `aaron_audit` calls for the same attestation
-/// (anti-spam on the audit instruction itself; current jett-vault default).
+/// (anti-spam on the audit instruction itself; current jett-optx default).
 pub const AARON_AUDIT_COOLDOWN_SECONDS: i64 = 60;
 
 /// Maximum age (seconds) of an `AaronAuditAccount` accepted by `mint_donor_nft`.
